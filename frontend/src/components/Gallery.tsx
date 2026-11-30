@@ -10,9 +10,9 @@ const filters: { key: Filter; label: string }[] = [
   { key: 'ocean', label: '海洋王国' },
 ]
 
-/** 平铺文字水印（灯箱大图防下载用，CSS 层叠加） */
+/** 平铺文字水印（灯箱大图防下载用，CSS 层叠加；黑白双层保证深浅底色均可见） */
 const WM_TEXT = encodeURIComponent(
-  `<svg xmlns='http://www.w3.org/2000/svg' width='200' height='140'><text x='100' y='70' font-size='13' fill='#201d1a' fill-opacity='0.10' text-anchor='middle' transform='rotate(-22 100 70)' font-family='PingFang SC, sans-serif'>张滨作品集 · 求职投递</text></svg>`,
+  `<svg xmlns='http://www.w3.org/2000/svg' width='200' height='140'><text x='100' y='70' font-size='13' fill='#ffffff' fill-opacity='0.10' text-anchor='middle' transform='rotate(-22 100 70)' font-family='PingFang SC, sans-serif'>张滨作品集 · 求职投递</text><text x='100' y='70' font-size='13' fill='#000000' fill-opacity='0.10' text-anchor='middle' transform='rotate(-22 100 70) translate(0.5 0.5)' font-family='PingFang SC, sans-serif'>张滨作品集 · 求职投递</text></svg>`,
 )
 const WM_STYLE = { backgroundImage: `url("data:image/svg+xml,${WM_TEXT}")` }
 
