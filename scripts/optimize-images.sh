@@ -65,10 +65,30 @@ MAP=(
   "dachui|14_大锤_锤头鲨|18_大锤_官方立绘_长隆官网明星页.png"
 )
 
-echo "== 官方立绘 → official.webp（白底压平）=="
+echo "== 官方立绘 → official.webp（白底压平 + pad 到对应全身立绘宽高比，保证对比滑块两层几何一致）=="
 for row in "${MAP[@]}"; do
-  IFS='|' read -r id _ official <<< "$row"
-  convert "$SRC_OFFICIAL/$official" "$OUT/characters/$id/official.webp" flatten
+  IFS='|' read -r id dir official <<< "$row"
+  src="$SRC_OFFICIAL/$official"
+  [ -f "$src" ] || { echo "✗ 缺源文件: $src"; exit 1; }
+  # 以全身立绘宽高比为目标画布，白底居中 pad（两层 contain 几何同步，根治错位露出）
+  # 文件名动态匹配（部分角色为 1_全身立绘_无护目镜.png 等变体名）
+  FB="$(ls "$SRC_AIGC/$dir"/1_全身立绘*.png 2>/dev/null | head -1)"
+  read -r FW FH <<< "$(sips -g pixelWidth -g pixelHeight "$FB" \
+    | awk '/pixelWidth/{w=$2}/pixelHeight/{h=$2}END{print w, h}')"
+  read -r OW OH <<< "$(sips -g pixelWidth -g pixelHeight "$src" \
+    | awk '/pixelWidth/{w=$2}/pixelHeight/{h=$2}END{print w, h}')"
+  use="$TMP/official_src.png"
+  if [ "$FW" -ge "$OW" ] && [ "$FH" -ge "$OH" ]; then
+    ffmpeg -y -v error -i "$src" \
+      -vf "pad=${FW}:${FH}:(ow-iw)/2:(oh-ih)/2:color=white" \
+      -frames:v 1 "$use"
+  else
+    cp "$src" "$use"
+    echo "  (跳过 pad：官方图大于全身立绘画布 $id)"
+  fi
+  # 白底压平 + 转 WebP（pad 已含白底；仍 flatten 以覆盖无 pad 分支）
+  cwebp -quiet -q 85 "$use" -o "$OUT/characters/$id/official.webp"
+  printf "✓ %-40s %sx%s → %s\n" "characters/$id/official.webp" "$FW" "$FH" "$(du -h "$OUT/characters/$id/official.webp" | cut -f1)"
 done
 
 echo "== AIGC 再设计资产 → fullbody/board.webp =="
@@ -80,7 +100,7 @@ declare -a FILES=(
   "bobi|03_波比_胖虎|1_全身立绘.png|fullbody"
   "bobi|03_波比_胖虎|2_四视图设定板.png|board"
   "xiaojingling|04_小精灵_鲸鲨宝宝|1_全身立绘.png|fullbody"
-  "xiaojingling|04_小精灵_鲸鲨宝宝|2_角色设定板_无护目镜.png|board"
+  "xiaojingling|04_小精灵_鲸鲨宝宝|2_四视图设定板.png|board"
   "jingshawang|05_鲸鲨王_鲸鲨|1_全身立绘.png|fullbody"
   "jingshawang|05_鲸鲨王_鲸鲨|2_四视图设定板.png|board"
   "huazai|06_华仔_海豚|1_全身立绘.png|fullbody"
@@ -107,8 +127,12 @@ for row in "${FILES[@]}"; do
   convert "$SRC_AIGC/$dir/$file" "$OUT/characters/$id/$slot.webp"
 done
 
-echo "== 妹猪群像帧 → meizhu/group.webp =="
+echo "== 妹猪 → meizhu/ =="
 convert "$SRC_MEIZHU/SC07_02末帧_17.09s_群像.png" "$OUT/meizhu/group.webp"
+convert "$IP/03_AIGC生成物/01_妹猪角色三视图/01_妹猪_熊猫/3_毛发化再设计（codex）.png" "$OUT/meizhu/hero.webp"
+
+echo "== 画廊展示 → showcase/ =="
+convert "$SRC_OFFICIAL/05_卡卡_形象图_凤凰网新闻.png" "$OUT/showcase/kaka_group.webp"
 
 echo ""
 echo "总输出体积：$(du -sh "$OUT" | cut -f1)"

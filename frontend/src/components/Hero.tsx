@@ -50,14 +50,15 @@ export default function Hero() {
         <figure className="relative">
           <div className="overflow-hidden rounded-2xl border border-line bg-card shadow-lg">
             <img
-              src="assets/characters/xiaojingling/board.webp"
-              alt="小精灵 · 鲸鲨宝宝 · 四视图全家桶设定板"
+              src="assets/meizhu/hero.webp"
+              alt="妹猪 · 毛发化再设计（codex 版）三视图"
               className="w-full"
               decoding="async"
+              draggable={false}
             />
           </div>
           <figcaption className="mt-3 text-center text-xs text-ink/55">
-            主视觉 · 小精灵（鲸鲨宝宝）设定板：四视图（含背面）+ 表情参考 + 线稿转面 + 3D 拓扑
+            主视觉 · 妹猪（熊猫）毛发化再设计 · 三视图（《妹猪和朋友仔》第二 IP 轨）
           </figcaption>
         </figure>
       </div>

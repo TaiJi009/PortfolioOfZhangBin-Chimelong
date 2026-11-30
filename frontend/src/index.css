@@ -15,6 +15,15 @@ html {
   scroll-behavior: smooth;
 }
 
+/* 图片版权保护：禁选中、禁拖拽、禁 iOS 长按呼出菜单 */
+img {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  pointer-events: auto;
+}
+
 body {
   @apply bg-paper text-ink antialiased;
   font-family:

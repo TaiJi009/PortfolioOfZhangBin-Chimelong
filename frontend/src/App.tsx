@@ -7,7 +7,11 @@ import Contact from './components/Contact'
 
 export default function App() {
   return (
-    <div className="min-h-screen">
+    // 图片版权保护：全站禁用右键菜单（配合 CSS 的禁选中/禁拖拽/禁长按）
+    <div
+      className="min-h-screen"
+      onContextMenu={(e) => e.preventDefault()}
+    >
       <Nav />
       <main>
         <Hero />

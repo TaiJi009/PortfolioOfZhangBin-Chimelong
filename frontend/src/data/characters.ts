@@ -69,8 +69,8 @@ export const characters: Character[] = [
     official: `${A}/xiaojingling/official.webp`,
     fullbody: `${A}/xiaojingling/fullbody.webp`,
     board: `${A}/xiaojingling/board.webp`,
-    boardType: '四视图全家桶设定板',
-    note: '设定板含四视图（正/侧/背）、表情参考、线稿转面与 3D 模型拓扑；无护目镜版本，画面内名称待修正。',
+    boardType: '四视图设定板',
+    note: '设定板含四视图（正/侧/背）、表情参考、线稿转面与 3D 模型拓扑。',
   },
   {
     id: 'jingshawang',
