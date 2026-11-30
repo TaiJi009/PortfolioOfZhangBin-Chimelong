@@ -58,15 +58,11 @@ function RowBlock({
   optimizedCap?: string
   foot?: ReactNode
 }) {
-  // 等高方程：左列宽 L、设定板宽 B、板高 B/a3、L×Σ = B/a3（Σ=1/a1+1/a2），
-  // 且 L+B = 全宽 ⇒ L 占比 p = 1/(a3×Σ+1)，B = 1-p（纯百分比，无循环依赖）。
-  // 左列内两块按 flex-grow ∝ 1/宽高比 分摊高度 ⇒ 两块宽度相等且总高恰等于板高。
+  // 统一版式：左列固定 20% 宽（所有角色行完全一致），右列设定板占 80%；
+  // 行高由设定板决定，左列两块按 flex-grow ∝ 1/宽高比 纵向分摊，总高恰等于板高。
   const m = assetMeta[metaKey]
   const inv1 = m ? m.official.h / m.official.w : 1
   const inv2 = m?.optimized ? m.optimized.h / m.optimized.w : 1
-  const sumInv = inv1 + inv2
-  const a3 = m?.board ? m.board.w / m.board.h : 2
-  const leftPct = (100 / (a3 * sumInv + 1)).toFixed(4) + '%'
   const fig1Vars = { '--fl1': String(inv1) } as CSSProperties
   const fig2Vars = { '--fl2': String(inv2) } as CSSProperties
 
@@ -77,10 +73,7 @@ function RowBlock({
         <h4 className="text-xl font-bold">{name}</h4>
         {meta}
       </div>
-      <div
-        className="mt-4 grid gap-6 lg:grid-cols-[var(--lcw)_minmax(0,3fr)] lg:gap-0"
-        style={{ '--lcw': leftPct } as CSSProperties}
-      >
+      <div className="mt-4 grid gap-6 lg:grid-cols-[20%_minmax(0,3fr)] lg:gap-0">
         {/* 左列：两块纵向分摊设定板高度（lg:gap-0 保证等式精确） */}
         <div className="flex flex-col gap-5 lg:h-full lg:min-h-0 lg:gap-0">
           <figure
