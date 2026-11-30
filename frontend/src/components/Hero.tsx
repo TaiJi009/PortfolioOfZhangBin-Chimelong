@@ -47,19 +47,20 @@ export default function Hero() {
           </dl>
         </div>
 
-        <figure className="relative flex h-full flex-col">
-          {/* 主视觉与左侧文案等高：绝对定位图不参与行高计算，按列高缩放、横向滑动（初始居左） */}
-          <div className="relative min-h-0 flex-1 overflow-x-auto overflow-y-hidden">
+        <figure className="relative flex h-full flex-col lg:-mr-[168px] 2xl:-mr-[184px]">
+          {/* 主视觉与左侧文案等高：按列高缩放，向右展开出血至浏览器右缘（无需滚动条）；
+              负右边距恰好抵消 main/section 的右内边距，不会产生页面横向滚动 */}
+          <div className="relative min-h-0 flex-1 overflow-hidden">
             <img
               src="assets/meizhu/hero.webp"
               alt="妹猪 · 艺术优化设计四视图设定板"
-              className="absolute inset-y-0 left-0 h-full w-auto max-w-none"
+              className="w-full lg:absolute lg:inset-y-0 lg:left-0 lg:h-full lg:w-auto lg:max-w-none"
               decoding="async"
               draggable={false}
             />
           </div>
           <figcaption className="mt-3 shrink-0 text-xs text-ink/55">
-            主视觉 · 妹猪（熊猫）艺术优化设计 · 四视图设定板（《妹猪和朋友仔》第一 IP 轨）· 图可左右滑动
+            主视觉 · 妹猪（熊猫）艺术优化设计 · 四视图设定板（《妹猪和朋友仔》第一 IP 轨）
           </figcaption>
         </figure>
       </div>
