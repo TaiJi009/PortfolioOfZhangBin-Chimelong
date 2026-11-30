@@ -30,8 +30,8 @@ export default function Gallery() {
   const [viewMode, setViewMode] = useState<ViewMode>('free')
   const [active, setActive] = useState<Character | null>(null)
   const shown = characters.filter((c) => matches(c, filter))
-  // 全局对比联动：一键让所有卡片滑块切到原形象(0)或再设计(100)
-  const forced = viewMode === 'before' ? 0 : viewMode === 'after' ? 100 : null
+  // 全局对比联动：一键切换（before 层=原形象，v=100 时原形象完整显示；v=0 时显示再设计）
+  const forced = viewMode === 'before' ? 100 : viewMode === 'after' ? 0 : null
   const toggleView = (m: Exclude<ViewMode, 'free'>) =>
     setViewMode((cur) => (cur === m ? 'free' : m))
 

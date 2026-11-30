@@ -1,7 +1,7 @@
 const links = [
   { href: '#process', label: '重设计流程' },
   { href: '#gallery', label: '角色画廊' },
-  { href: '#overview', label: '资产总览' },
+  { href: '#/overview', label: '资产总览' },
   { href: '#meizhu', label: '妹猪系列' },
   { href: '#contact', label: '联系' },
 ]

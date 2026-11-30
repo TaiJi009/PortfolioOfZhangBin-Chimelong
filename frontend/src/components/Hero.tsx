@@ -8,7 +8,7 @@ const stats = [
 export default function Hero() {
   return (
     <section id="top" className="overflow-hidden pt-28 pb-16 sm:pt-32">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:items-stretch">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-stretch">
         <div>
           <span className="inline-block rounded-full border border-line bg-card px-3 py-1 text-xs text-ink/60">
             长隆 · AI 美术师（资产设计）· 投递作品集
@@ -48,11 +48,11 @@ export default function Hero() {
         </div>
 
         <figure className="relative flex h-full flex-col">
-          <div className="flex flex-1 items-center justify-center overflow-hidden rounded-2xl border border-line bg-card shadow-lg">
+          <div className="flex-1 overflow-hidden rounded-2xl border border-line shadow-lg">
             <img
               src="assets/meizhu/hero.webp"
               alt="妹猪 · 毛发化再设计（codex 版）三视图"
-              className="max-h-full max-w-full object-contain"
+              className="h-full w-full object-cover"
               decoding="async"
               draggable={false}
             />
