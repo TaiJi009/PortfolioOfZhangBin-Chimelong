@@ -53,7 +53,7 @@ export default function Hero() {
             <img
               src="assets/meizhu/hero.webp"
               alt="妹猪 · 艺术优化设计四视图设定板"
-              className="h-full w-auto"
+              className="h-full w-auto max-w-none"
               decoding="async"
               draggable={false}
             />
