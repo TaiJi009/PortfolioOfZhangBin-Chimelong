@@ -118,7 +118,7 @@ export default function CompareSlider({
           <img
             src={before}
             alt={`${alt} · 原形象`}
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-contain"
             loading="lazy"
             decoding="async"
             draggable={false}

@@ -88,7 +88,7 @@ for row in "${MAP[@]}"; do
       | awk '/pixelWidth/{w=$2}/pixelHeight/{h=$2}END{print w, h}')"
     # ② 放大覆盖 + 中央裁切到全身立绘比例
     ffmpeg -y -v error -i "$TMP/official_flat.png" \
-      -vf "scale=${FW}:${FH}:force_original_aspect_ratio=increase,crop=${FW}:${FH}" \
+      -vf "scale=${FW}:${FH}:force_original_aspect_ratio=decrease,pad=${FW}:${FH}:(ow-iw)/2:(oh-ih)/2:color=white" \
       -frames:v 1 "$use"
     dims="${FW}x${FH}"
   else

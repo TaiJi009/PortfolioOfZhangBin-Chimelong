@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { characters, groupMeta } from '../data/characters'
+import { Tag, ZoomableImage } from './media'
 
 /** 妹猪和朋友仔 · 9 角色名单（四视图资产来自 meizhu4/） */
 const meizhuRoster = [
@@ -14,84 +15,75 @@ const meizhuRoster = [
   { id: 'liqiu', name: '立秋', species: '犀牛', remark: '', hasSi: true },
 ]
 
-/** 平铺文字水印（黑白双层，深浅底色均可见） */
-const WM_TEXT = encodeURIComponent(
-  `<svg xmlns='http://www.w3.org/2000/svg' width='200' height='140'><text x='100' y='70' font-size='13' fill='#ffffff' fill-opacity='0.10' text-anchor='middle' transform='rotate(-22 100 70)' font-family='PingFang SC, sans-serif'>张滨作品集 · 求职投递</text><text x='100' y='70' font-size='13' fill='#000000' fill-opacity='0.10' text-anchor='middle' transform='rotate(-22 100 70) translate(0.5 0.5)' font-family='PingFang SC, sans-serif'>张滨作品集 · 求职投递</text></svg>`,
-)
-const WM_STYLE = { backgroundImage: `url("data:image/svg+xml,${WM_TEXT}")` }
-
-function Watermark() {
-  return <div aria-hidden className="pointer-events-none absolute inset-0 z-10" style={WM_STYLE} />
-}
-
-function Tag({ children, tone = 'dark' }: { children: ReactNode; tone?: 'dark' | 'teal' | 'amber' }) {
-  const cls =
-    tone === 'teal' ? 'bg-teal text-white' : tone === 'amber' ? 'bg-amber text-white' : 'bg-black/55 text-white'
-  return (
-    <span className={`absolute left-3 top-3 z-10 rounded-full px-2.5 py-0.5 text-[11px] font-medium ${cls}`}>
-      {children}
-    </span>
-  )
-}
-
-function Frame({ children }: { children: ReactNode }) {
-  return (
-    <div className="relative flex h-64 items-center justify-center overflow-hidden rounded-2xl border border-line bg-white sm:h-80">
-      {children}
-      <Watermark />
-    </div>
-  )
-}
-
-interface Col {
-  tag: string
-  tone?: 'dark' | 'teal' | 'amber'
-  src: string | null
-  alt: string
-  cap: string
-}
-
-/** 三列展块：从左到右 = 原形象 → IP美术资产设计优化 → 四视图设定板 */
-function TripleBlock({
+/**
+ * 单个角色展块（参考版式）：
+ * 左窄列 = 角色名 + 原形象/优化全身立绘（纵排小图）；
+ * 右侧 = 四视图设定板大图横向置顶铺开。所有图点击可全屏放大。
+ */
+function RowBlock({
   name,
   meta,
-  cols,
+  official,
+  optimized,
+  board,
+  boardTag = '四视图设定板',
+  boardCap = '视图设定板 · 含背面视图',
   foot,
 }: {
   name: string
   meta: ReactNode
-  cols: Col[]
+  official: string
+  optimized: string | null
+  board: string | null
+  boardTag?: string
+  boardCap?: string
   foot?: ReactNode
 }) {
   return (
-    <div className="mt-12 first:mt-6">
-      <div className="flex flex-wrap items-baseline gap-2">
-        <h4 className="text-xl font-bold">{name}</h4>
-        {meta}
-      </div>
-      <div className="mt-3 grid gap-4 md:grid-cols-3">
-        {cols.map((col) => (
-          <figure key={col.tag}>
-            <Frame>
-              <Tag tone={col.tone}>{col.tag}</Tag>
-              {col.src ? (
-                <img
-                  src={col.src}
-                  alt={col.alt}
-                  className="max-h-full max-w-full object-contain"
-                  loading="lazy"
-                  decoding="async"
-                  draggable={false}
-                />
-              ) : (
-                <span className="text-sm text-ink/35">待补</span>
-              )}
-            </Frame>
-            <figcaption className="mt-2 text-xs text-ink/50">{col.cap}</figcaption>
+    <div className="mt-14 grid gap-6 first:mt-6 lg:grid-cols-[300px_minmax(0,1fr)]">
+      {/* 左窄列：角色信息 + 两张立绘小图纵排 */}
+      <div>
+        <div className="flex flex-wrap items-baseline gap-2">
+          <h4 className="text-xl font-bold">{name}</h4>
+          {meta}
+        </div>
+        <div className="mt-3 space-y-4">
+          <figure>
+            <ZoomableImage
+              src={official}
+              alt={`${name} 原形象`}
+              badge={<Tag>原形象</Tag>}
+              heightClass="h-52"
+              imgClass="object-contain"
+              frameClass="rounded-xl"
+            />
+            <figcaption className="mt-2 text-xs text-ink/50">原形象 · 官方基准</figcaption>
           </figure>
-        ))}
+          <figure>
+            <ZoomableImage
+              src={optimized}
+              alt={`${name} IP美术资产优化全身立绘`}
+              badge={<Tag tone="teal">IP美术资产优化</Tag>}
+              heightClass="h-52"
+              imgClass="object-contain"
+              frameClass="rounded-xl"
+            />
+            <figcaption className="mt-2 text-xs text-ink/50">全身立绘 · IP美术资产设计优化</figcaption>
+          </figure>
+        </div>
       </div>
-      {foot}
+
+      {/* 右侧：四视图设定板大图横向置顶 */}
+      <figure>
+        <ZoomableImage
+          src={board}
+          alt={`${name} ${boardTag}`}
+          badge={<Tag tone="amber">{boardTag}</Tag>}
+          frameClass="rounded-2xl shadow-sm"
+        />
+        <figcaption className="mt-2 text-xs text-ink/50">{boardCap}</figcaption>
+      </figure>
+      {foot && <div className="lg:col-start-2">{foot}</div>}
     </div>
   )
 }
@@ -104,8 +96,8 @@ export default function Overview() {
       </span>
       <h2 className="mt-4 text-2xl font-bold sm:text-3xl">剧目资产展陈总表</h2>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink/60">
-        两个剧目角色资产从上到下逐一大图展陈，从左到右依次为：
-        原形象（官方基准）→ IP美术资产设计优化 → 四视图设定板，并标注当前完成度与后续规划。
+        两个剧目角色资产从上到下逐一展陈：左侧为原形象与 IP美术资产设计优化对照，
+        右侧为四视图设定板整幅铺开；所有图片点击可全屏放大查看。
       </p>
 
       {/* 剧目一：卡卡虎大冒险 */}
@@ -119,7 +111,7 @@ export default function Overview() {
         </span>
       </div>
       {characters.map((c) => (
-        <TripleBlock
+        <RowBlock
           key={c.id}
           name={c.name}
           meta={
@@ -130,24 +122,11 @@ export default function Overview() {
               </span>
             </>
           }
-          cols={[
-            { tag: '原形象', src: c.official, alt: `${c.name} 原形象`, cap: '官方立绘 · 对比基准' },
-            {
-              tag: 'IP美术资产优化 · 全身立绘',
-              tone: 'teal',
-              src: c.fullbody ?? null,
-              alt: `${c.name} 优化全身立绘`,
-              cap: '全身立绘 · IP美术资产设计优化',
-            },
-            {
-              tag: c.boardType ?? '四视图设定板',
-              tone: 'amber',
-              src: c.board ?? null,
-              alt: `${c.name} ${c.boardType ?? '设定板'}`,
-              cap: '视图设定板 · 含背面视图',
-            },
-          ]}
-          foot={c.note ? <p className="mt-2 text-xs text-amber">{c.note}</p> : undefined}
+          official={c.official}
+          optimized={c.fullbody ?? null}
+          board={c.board ?? null}
+          boardTag={c.boardType ?? '四视图设定板'}
+          foot={c.note ? <p className="text-xs text-amber">{c.note}</p> : undefined}
         />
       ))}
       <p className="mt-6 rounded-xl border border-line bg-paper px-4 py-3 text-xs text-ink/60">
@@ -162,37 +141,20 @@ export default function Overview() {
       >
         <h3 className="text-xl font-bold">《妹猪和朋友仔》· 9 角色</h3>
         <span className="inline-block rounded-full bg-amber-soft px-3 py-1 text-[11px] font-medium text-amber">
-          制作中 · 初版完成
+          初版完成 · 四视图已上线
         </span>
       </div>
       {meizhuRoster.map((m) => (
-        <TripleBlock
+        <RowBlock
           key={m.id}
           name={m.name}
           meta={<span className="text-sm text-ink/55">{m.species}</span>}
-          cols={[
-            {
-              tag: '原形象 · 全身立绘',
-              src: `assets/meizhu4/${m.id}_official.webp`,
-              alt: `${m.name} 原片全身立绘`,
-              cap: '官方 AI 短片原片 · 对比基准',
-            },
-            {
-              tag: 'IP美术资产优化 · 三视图',
-              tone: 'teal',
-              src: `assets/meizhu4/${m.id}_san.webp`,
-              alt: `${m.name} 毛发化三视图`,
-              cap: '「动物城」倾向毛发化',
-            },
-            {
-              tag: '四视图设定板',
-              tone: 'amber',
-              src: m.hasSi ? `assets/meizhu4/${m.id}_si.webp` : null,
-              alt: `${m.name} 四视图设定板`,
-              cap: m.hasSi ? '四视图设定板' : '四视图待补',
-            },
-          ]}
-          foot={m.remark ? <p className="mt-2 text-xs text-amber">{m.remark}</p> : undefined}
+          official={`assets/meizhu4/${m.id}_official.webp`}
+          optimized={`assets/meizhu4/${m.id}_san.webp`}
+          board={m.hasSi ? `assets/meizhu4/${m.id}_si.webp` : null}
+          boardTag="四视图设定板"
+          boardCap={m.hasSi ? '毛发化四视图设定板' : '四视图待补'}
+          foot={m.remark ? <p className="text-xs text-amber">{m.remark}</p> : undefined}
         />
       ))}
       <p className="mt-6 rounded-xl border border-line bg-paper px-4 py-3 text-xs text-ink/60">
