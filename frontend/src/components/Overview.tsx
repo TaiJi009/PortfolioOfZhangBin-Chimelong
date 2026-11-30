@@ -75,9 +75,10 @@ function RowBlock({
         {meta}
       </div>
       <div className="mt-4 grid gap-6 lg:grid-cols-[auto_minmax(0,3fr)]">
-        {/* 左列：两块纵向等高铺满（lg:gap-0 保证宽高比精确） */}
+        {/* 左列：两块纵向等高铺满（lg:gap-0 保证宽高比精确）；
+            h-0 + min-h-full：行高完全由右侧设定板决定，本列不反向撑高行 */}
         <div
-          className="flex flex-col gap-5 lg:h-full lg:min-h-0 lg:gap-0 lg:[aspect-ratio:var(--row-ar)]"
+          className="flex flex-col gap-5 lg:h-0 lg:min-h-full lg:gap-0 lg:[aspect-ratio:var(--row-ar)]"
           style={colVars}
         >
           <figure
