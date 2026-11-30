@@ -138,7 +138,7 @@ done
 
 echo "== 妹猪 → meizhu/ =="
 convert "$SRC_MEIZHU/SC07_01首帧_13.12s_群像.png" "$OUT/meizhu/group.webp"
-convert "$IP/03_AIGC生成物/01_妹猪角色四视图/01_妹猪_熊猫/3_毛发化再设计（codex）.png" "$OUT/meizhu/hero.webp"
+convert "$IP/03_AIGC生成物/01_妹猪角色四视图/01_妹猪_熊猫/3_艺术优化设计（codex）.png" "$OUT/meizhu/hero.webp"
 
 echo "== 妹猪角色四视图资产 → meizhu4/ =="
 SRC_M4="$IP/03_AIGC生成物/01_妹猪角色四视图"
@@ -166,29 +166,31 @@ for row in "${ROSTER[@]}"; do
   else
     echo "  (缺 1_原片-全身图: $dir)"
   fi
-  # 原片三视图（宽幅 → 宽 1600；妹猪卡片滑块 before 层；"2"后缀为用户替换的新版，优先取用）
-  M4_PRE="$(ls "$SRC_M4/$dir"/1_原片三视图2.png "$SRC_M4/$dir"/1_原片三视图.png 2>/dev/null | head -1 || true)"
-  if [ -n "$M4_PRE" ]; then
+  # 原片三视图（宽幅 → 宽 1600；滑块 before 层）；后缀"2"为用户替换的新版，显式优先
+  M4_PRE="$SRC_M4/$dir/1_原片三视图2.png"
+  [ -f "$M4_PRE" ] || M4_PRE="$SRC_M4/$dir/1_原片三视图.png"
+  if [ -f "$M4_PRE" ]; then
     cwebp -quiet -q 82 -resize 1600 0 "$M4_PRE" -o "$OUT/meizhu4/${id}_pre.webp"
-    printf "✓ meizhu4/%s_pre.webp\n" "$id"
+    printf "✓ meizhu4/%s_pre.webp  %s\n" "$id" "$(basename "$M4_PRE")"
   else
     echo "  (缺 1_原片三视图: $dir)"
   fi
-  # 艺术优化三视图（宽幅 → 宽 1600；妹猪卡片滑块 after 层；"2"后缀为替换新版，优先取用）
-  M4_SAN="$(ls "$SRC_M4/$dir"/2_毛发化再设计2.png "$SRC_M4/$dir"/2_毛发化再设计.png 2>/dev/null | head -1 || true)"
-  if [ -n "$M4_SAN" ]; then
+  # 艺术优化三视图（宽幅 → 宽 1600；滑块 after 层）；后缀"2"为替换新版，显式优先
+  M4_SAN="$SRC_M4/$dir/2_艺术优化设计2.png"
+  [ -f "$M4_SAN" ] || M4_SAN="$SRC_M4/$dir/2_艺术优化设计.png"
+  if [ -f "$M4_SAN" ]; then
     cwebp -quiet -q 82 -resize 1600 0 "$M4_SAN" -o "$OUT/meizhu4/${id}_san.webp"
-    printf "✓ meizhu4/%s_san.webp\n" "$id"
+    printf "✓ meizhu4/%s_san.webp  %s\n" "$id" "$(basename "$M4_SAN")"
   else
-    echo "  (缺 2_毛发化再设计: $dir)"
+    echo "  (缺 2_艺术优化设计: $dir)"
   fi
-  # 毛发化四视图板（1774x887 native；兼容 png/jpeg 两种格式）
-  M4_SI="$(ls "$SRC_M4/$dir"/3_毛发化再设计.png "$SRC_M4/$dir"/3_毛发化再设计.jpeg 2>/dev/null | head -1 || true)"
+  # 艺术优化四视图板（native；兼容 png/jpeg 两种格式）
+  M4_SI="$(ls "$SRC_M4/$dir"/3_艺术优化设计.png "$SRC_M4/$dir"/3_艺术优化设计.jpeg 2>/dev/null | head -1 || true)"
   if [ -n "$M4_SI" ]; then
     cwebp -quiet -q 85 "$M4_SI" -o "$OUT/meizhu4/${id}_si.webp"
     printf "✓ meizhu4/%s_si.webp\n" "$id"
-  elif [ -f "$SRC_M4/$dir/3_毛发化再设计（codex）.png" ]; then
-    cwebp -quiet -q 85 "$SRC_M4/$dir/3_毛发化再设计（codex）.png" -o "$OUT/meizhu4/${id}_si.webp"
+  elif [ -f "$SRC_M4/$dir/3_艺术优化设计（codex）.png" ]; then
+    cwebp -quiet -q 85 "$SRC_M4/$dir/3_艺术优化设计（codex）.png" -o "$OUT/meizhu4/${id}_si.webp"
     printf "✓ meizhu4/%s_si.webp (codex 版)\n" "$id"
   else
     echo "  (缺四视图板: $dir)"

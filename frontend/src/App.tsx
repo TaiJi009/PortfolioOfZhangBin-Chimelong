@@ -40,11 +40,19 @@ function useHashRoute(): Route {
         setRoute(readRoute())
         window.scrollTo({ top: 0 })
       } else if (h) {
-        // 主页锚点：若当前在子页，先切回主页再滚动
-        setRoute('home')
-        window.setTimeout(() => {
-          document.querySelector(h)?.scrollIntoView({ behavior: 'smooth' })
-        }, 60)
+        // 锚点跳转：当前页已有该元素就原地滚（总览页锚点不切回主页）；没有则切回主页再滚
+        const tryScroll = (attempt: number) => {
+          const el = document.querySelector(h)
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth' })
+            return
+          }
+          if (attempt <= 0) {
+            setRoute('home')
+            window.setTimeout(() => tryScroll(1), 80)
+          }
+        }
+        tryScroll(0)
       } else {
         setRoute('home')
       }
@@ -65,12 +73,12 @@ export default function App() {
       <Nav />
       <SideNav items={route === 'overview' ? overviewNav : homeNav} />
       {route === 'overview' ? (
-        <main className="lg:pl-36 2xl:pl-40">
+        <main className="lg:px-36 2xl:px-40">
           <Overview />
           <Contact />
         </main>
       ) : (
-        <main className="lg:pl-36 2xl:pl-40">
+        <main className="lg:px-36 2xl:px-40">
           <Hero />
           <Process />
           <MeizhuTeaser />

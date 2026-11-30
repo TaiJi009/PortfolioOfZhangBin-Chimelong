@@ -172,14 +172,14 @@ export default function MeizhuTeaser() {
             </ul>
             {/* 原 IP 官网来源（可点击跳转） */}
             <p className="mt-4 text-xs text-ink/50">
-              原 IP 来源：大熊猫妹猪 · 长隆野生动物世界
+              原 IP 来源：大熊猫妹猪 · 长隆 IP 明星页
               <a
-                href="https://www.chimelong.com/gz/safaripark/"
+                href="https://www.chimelong.com/group/star/"
                 target="_blank"
                 rel="noreferrer"
                 className="ml-1 text-teal underline decoration-teal/40 transition hover:decoration-teal"
               >
-                长隆野生动物世界官网 ↗
+                长隆集团官网 ↗
               </a>
             </p>
             <div className="mt-5 flex items-center gap-2">

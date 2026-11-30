@@ -9,6 +9,8 @@
   --color-teal-soft: #e3f1f2;
   --color-amber: #c9701e;
   --color-amber-soft: #f9efe3;
+  /* 朱砂红：主视觉标语用，与 amber/teal 同一暖纸色系 */
+  --color-red: #c14b38;
 }
 
 html {

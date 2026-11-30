@@ -72,16 +72,17 @@ export function ZoomableImage({
         onClick={() => src && setZoom(true)}
         aria-label={`放大查看${alt}`}
         className={`relative block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-line bg-card ${
-          fill ? 'h-full min-h-0' : ''
+          fill ? 'lg:h-full lg:min-h-0' : ''
         } ${frameClass}`}
       >
         {src ? (
           fill ? (
-            <span className="absolute inset-0 flex items-center justify-center p-2">
+            /* 移动端自然高堆叠；lg 由父级 flex 定高，等比铺满（配合 RowBlock 等高布局） */
+            <span className="flex items-center justify-center lg:absolute lg:inset-0">
               <img
                 src={src}
                 alt={alt}
-                className="max-h-full max-w-full object-contain"
+                className="w-full object-contain lg:h-full"
                 loading="lazy"
                 decoding="async"
                 draggable={false}

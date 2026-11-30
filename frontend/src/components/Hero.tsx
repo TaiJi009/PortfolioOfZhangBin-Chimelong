@@ -16,7 +16,7 @@ export default function Hero() {
           <h1 className="mt-5 text-4xl leading-tight font-bold sm:text-5xl">
             长隆 IP 角色
             <br />
-            <span className="text-teal">原形象 → IP美术资产设计优化</span> → 资产落地
+            <span className="text-red">IP 美术资产设计</span> → 资产落地
           </h1>
           <p className="mt-5 max-w-xl leading-relaxed text-ink/70">
             以「妹猪和朋友仔」「卡卡虎大冒险」两轨官方 IP 为对象：从原形象研究出发，

@@ -59,7 +59,7 @@ export default function Gallery() {
             <p className="mt-3 text-xs text-ink/50">
               原 IP 来源：
               <a
-                href="https://www.chimelong.com/group/star"
+                href="https://www.chimelong.com/group/star/"
                 target="_blank"
                 rel="noreferrer"
                 className="ml-1 text-teal underline decoration-teal/40 transition hover:decoration-teal"

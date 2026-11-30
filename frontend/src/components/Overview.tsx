@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { characters, groupMeta } from '../data/characters'
+import { assetMeta } from '../data/assets-meta'
 import { Tag, ZoomableImage } from './media'
 
 /** 妹猪和朋友仔 · 9 角色名单（四视图资产来自 meizhu4/） */
@@ -27,13 +28,16 @@ const kakaOrdered = (() => {
 })()
 
 /**
- * 单个角色展块：
- * 角色名横贯顶部；下方左窄列 = 原形象/优化图（自然宽高比，无留白），
- * 右侧 = 视图设定板大图横向置顶铺开，左右两列图块群顶对齐。所有图点击可全屏放大。
+ * 单个角色展块（lg 等高自适应布局）：
+ * 角色名横贯顶部；右侧 = 视图设定板（约占内容区 3/4 宽），其高度由自身宽高比决定；
+ * 左窄列 = 原形象/优化两块纵向按 1/宽高比分摊该高度，两块加起来恰好与设定板等高铺满。
+ * 依据来自 assets-meta 的真实图片尺寸；移动端退化为自然高堆叠。
+ * 所有图点击可全屏放大。
  */
 function RowBlock({
   name,
   meta,
+  metaKey,
   official,
   optimized,
   board,
@@ -44,6 +48,8 @@ function RowBlock({
 }: {
   name: string
   meta: ReactNode
+  /** assets-meta 键（角色 id） */
+  metaKey: string
   official: string
   optimized: string | null
   board: string | null
@@ -52,6 +58,15 @@ function RowBlock({
   optimizedCap?: string
   foot?: ReactNode
 }) {
+  // flex-grow ∝ 1/宽高比 ⇒ 两块渲染宽度相等，且总高恰为分配高度
+  const m = assetMeta[metaKey]
+  const inv1 = m ? m.official.h / m.official.w : 1
+  const inv2 = m?.optimized ? m.optimized.h / m.optimized.w : 1
+  const sumInv = inv1 + inv2
+  const colVars = { '--row-ar': String(1 / sumInv) } as CSSProperties
+  const fig1Vars = { '--fl1': String(inv1) } as CSSProperties
+  const fig2Vars = { '--fl2': String(inv2) } as CSSProperties
+
   return (
     <div className="mt-14 first:mt-6">
       {/* 角色名 + 元信息在图块群上方 */}
@@ -59,30 +74,45 @@ function RowBlock({
         <h4 className="text-xl font-bold">{name}</h4>
         {meta}
       </div>
-      <div className="mt-4 grid gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
-        {/* 左窄列：原形象 / 优化（自然宽高比铺满列宽） */}
-        <div className="flex flex-col gap-5">
-          <figure>
+      <div className="mt-4 grid gap-6 lg:grid-cols-[auto_minmax(0,3fr)]">
+        {/* 左列：两块纵向等高铺满（lg:gap-0 保证宽高比精确） */}
+        <div
+          className="flex flex-col gap-5 lg:h-full lg:min-h-0 lg:gap-0 lg:[aspect-ratio:var(--row-ar)]"
+          style={colVars}
+        >
+          <figure
+            className="relative max-lg:flex-none lg:flex lg:min-h-0 lg:[flex:var(--fl1)_var(--fl1)_0%]"
+            style={fig1Vars}
+          >
             <ZoomableImage
               src={official}
               alt={`${name} 原形象`}
               badge={<Tag>原形象</Tag>}
+              fill
               frameClass="rounded-xl"
             />
-            <figcaption className="mt-2 text-xs text-ink/50">原形象 · 官方基准</figcaption>
+            <figcaption className="mt-2 text-xs text-ink/50 lg:absolute lg:bottom-1.5 lg:left-2.5 lg:mt-0 lg:rounded lg:bg-paper/85 lg:px-1.5 lg:py-0.5 lg:text-[10px]">
+              原形象 · 官方基准
+            </figcaption>
           </figure>
-          <figure>
+          <figure
+            className="relative max-lg:flex-none lg:flex lg:min-h-0 lg:[flex:var(--fl2)_var(--fl2)_0%]"
+            style={fig2Vars}
+          >
             <ZoomableImage
               src={optimized}
               alt={`${name} IP美术资产设计优化`}
               badge={<Tag tone="teal">IP美术资产优化</Tag>}
+              fill
               frameClass="rounded-xl"
             />
-            <figcaption className="mt-2 text-xs text-ink/50">{optimizedCap}</figcaption>
+            <figcaption className="mt-2 text-xs text-ink/50 lg:absolute lg:bottom-1.5 lg:left-2.5 lg:mt-0 lg:rounded lg:bg-paper/85 lg:px-1.5 lg:py-0.5 lg:text-[10px]">
+              {optimizedCap}
+            </figcaption>
           </figure>
         </div>
 
-        {/* 右侧：视图设定板大图（与左列图块群顶对齐；徽章在左下避免遮挡板内品牌 logo） */}
+        {/* 右侧：视图设定板大图（约占内容区 3/4 宽，高度由宽高比决定，与左列总高一致） */}
         <figure className="h-fit">
           <ZoomableImage
             src={board}
@@ -129,6 +159,7 @@ export default function Overview() {
         <RowBlock
           key={m.id}
           name={m.name}
+          metaKey={m.id}
           meta={<span className="text-sm text-ink/55">{m.species}</span>}
           official={`assets/meizhu4/${m.id}_official.webp`}
           optimized={`assets/meizhu4/${m.id}_san.webp`}
@@ -156,6 +187,7 @@ export default function Overview() {
         <RowBlock
           key={c.id}
           name={c.name}
+          metaKey={c.id}
           meta={
             <>
               <span className="text-sm text-ink/55">{c.species}</span>
