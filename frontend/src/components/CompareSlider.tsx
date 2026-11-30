@@ -39,7 +39,7 @@ export default function CompareSlider({
   const [ratio, setRatio] = useState<number | null>(null) // after 图 natural 宽高比
   const [box, setBox] = useState<{ w: number; h: number } | null>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
-  const drag = useRef<{ x0: number; moved: boolean } | null>(null)
+  const drag = useRef<{ x0: number; y0: number; moved: boolean } | null>(null)
   const justDragged = useRef(false)
 
   // 全局联动：forced 变化时统一切换
@@ -69,13 +69,15 @@ export default function CompareSlider({
   const clamp = (x: number) => Math.min(100, Math.max(0, x))
 
   const onPointerDown = (e: React.PointerEvent) => {
-    drag.current = { x0: e.clientX, moved: false }
+    drag.current = { x0: e.clientX, y0: e.clientY, moved: false }
     e.currentTarget.setPointerCapture(e.pointerId)
   }
   const onPointerMove = (e: React.PointerEvent) => {
     const st = drag.current
     if (!st) return
-    if (Math.abs(e.clientX - st.x0) > DRAG_THRESHOLD) st.moved = true
+    // x 或 y 位移超阈值都算拖动（手柄要跟随鼠标 y 轴）
+    if (Math.abs(e.clientX - st.x0) > DRAG_THRESHOLD || Math.abs(e.clientY - st.y0) > DRAG_THRESHOLD)
+      st.moved = true
     if (st.moved) {
       const rect = wrapRef.current?.getBoundingClientRect()
       if (rect) {
