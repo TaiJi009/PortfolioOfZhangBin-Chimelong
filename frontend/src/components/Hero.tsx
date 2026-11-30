@@ -48,12 +48,12 @@ export default function Hero() {
         </div>
 
         <figure className="relative flex h-full flex-col hero-bleed">
-          {/* 主视觉与左侧文案等高、向右展开出血至浏览器右缘；图片等比完整显示不裁切 */}
-          <div className="relative min-h-0 flex-1 overflow-hidden">
+          {/* 主视觉向右展开出血至浏览器右缘；图片等比完整显示（高度/宽度任一受限时自适应，不裁切） */}
+          <div className="flex min-h-0 flex-1 items-center overflow-hidden">
             <img
               src="assets/meizhu/hero.webp"
               alt="妹猪 · 艺术优化设计四视图设定板"
-              className="h-auto w-full lg:absolute lg:inset-y-0 lg:left-0 lg:h-full lg:w-auto lg:max-w-full lg:object-contain"
+              className="h-auto max-h-full w-auto max-w-full object-contain"
               decoding="async"
               draggable={false}
             />
