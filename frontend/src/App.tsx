@@ -40,11 +40,19 @@ function useHashRoute(): Route {
         setRoute(readRoute())
         window.scrollTo({ top: 0 })
       } else if (h) {
-        // 锚点跳转：当前页已有该元素就原地滚（总览页锚点不切回主页）；没有则切回主页再滚
+        // 锚点跳转：当前页已有该元素就原地定位（总览页锚点不切回主页）；没有则切回主页再定位。
+        // 用瞬时定位 + 两次校正：长页面图片异步加载会引起布局位移，平滑滚动会追着移动目标跑偏。
+        const jumpTo = (el: Element, retries: number) => {
+          el.scrollIntoView({ behavior: 'auto', block: 'start' })
+          if (retries > 0)
+            window.setTimeout(() => {
+              if (Math.abs(el.getBoundingClientRect().top) > 80) jumpTo(el, retries - 1)
+            }, 400)
+        }
         const tryScroll = (attempt: number) => {
           const el = document.querySelector(h)
           if (el) {
-            el.scrollIntoView({ behavior: 'smooth' })
+            jumpTo(el, 2)
             return
           }
           if (attempt <= 0) {
