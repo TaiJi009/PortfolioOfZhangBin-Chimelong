@@ -120,7 +120,7 @@ function RowBlock({
         </div>
 
         {/* 右侧：视图设定板大图（约占内容区 3/4 宽，高度由宽高比决定，与左列总高一致） */}
-        <figure className="h-fit">
+        <figure className="relative h-fit">
           <ZoomableImage
             src={board}
             alt={`${name} ${boardTag}`}
@@ -133,7 +133,9 @@ function RowBlock({
             w={m?.board?.w}
             h={m?.board?.h}
           />
-          <figcaption className="mt-2 text-xs text-ink/50">{boardCap}</figcaption>
+          <figcaption className="mt-2 text-xs text-ink/50 lg:absolute lg:bottom-1.5 lg:right-2.5 lg:mt-0 lg:rounded lg:bg-paper/85 lg:px-1.5 lg:py-0.5 lg:text-[10px]">
+            {boardCap}
+          </figcaption>
         </figure>
       </div>
       {foot && <div className="mt-3 lg:col-start-2">{foot}</div>}
