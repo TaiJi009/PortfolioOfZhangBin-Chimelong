@@ -137,7 +137,7 @@ export default function Overview() {
               tone: 'teal',
               src: c.fullbody ?? null,
               alt: `${c.name} 优化全身立绘`,
-              cap: c.fullbody ?? '待补',
+              cap: '全身立绘 · IP美术资产设计优化',
             },
             {
               tag: c.boardType ?? '四视图设定板',
