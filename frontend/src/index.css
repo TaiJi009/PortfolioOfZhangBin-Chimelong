@@ -16,6 +16,25 @@
 /* 锚点定位不用 CSS 平滑滚动：长页图片异步加载会位移，平滑动画会追着移动目标跑偏；
    App 内的锚点跳转用瞬时定位 + 布局稳定校正（jumpTo）替代 */
 
+/* 总览角色行：三图块统一版式。左列宽由等高方程解出（含 24px 间距）并 clamp 到
+   17%~22% —— 极端比例角色在此区间内的细微留白由白底图自然吸收，保持跨行统一观感 */
+.overview-row {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 1024px) {
+  .overview-row {
+    grid-template-columns:
+      clamp(
+        17%,
+        calc((100% - 24px - 24px * var(--a3)) / (var(--sinv) * var(--a3) + 1)),
+        22%
+      )
+      minmax(0, 1fr);
+  }
+}
+
 /* 主视觉右出血：抵消 main 右内边距（lg:36 / 2xl:40）+ section 右内边距 24px
    + max-w-7xl 居中余量，精确延展到浏览器视口右缘（macOS 滚动条悬浮，100vw 无偏差） */
 .hero-bleed {
