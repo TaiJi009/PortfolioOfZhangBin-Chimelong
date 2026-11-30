@@ -228,11 +228,11 @@ function Lightbox({
         <div className="grid gap-6 p-5 lg:grid-cols-2">
           <div>
             {c.fullbody ? (
-            <div className="h-64 overflow-hidden rounded-xl border border-line bg-white sm:h-80 lg:h-full lg:min-h-80">
+            <div className="h-64 overflow-hidden rounded-xl border border-line bg-white sm:h-80 lg:h-60">
               <CompareSlider before={c.official} after={c.fullbody} alt={c.name} forced={forced} />
             </div>
             ) : (
-              <div className="h-64 overflow-hidden rounded-xl border border-line bg-white sm:h-80 lg:h-full lg:min-h-80">
+              <div className="h-64 overflow-hidden rounded-xl border border-line bg-white sm:h-80 lg:h-60">
                 <img
                   src={c.official}
                   alt={`${c.name} · 原形象`}

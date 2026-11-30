@@ -29,6 +29,7 @@ export function ZoomableImage({
   frameClass = '',
   imgClass = 'w-full',
   heightClass,
+  fill = false,
 }: {
   src: string | null
   alt: string
@@ -37,6 +38,8 @@ export function ZoomableImage({
   frameClass?: string
   imgClass?: string
   heightClass?: string
+  /** 填充模式：图框撑满父容器高度（用于左右对齐布局），图完整居中显示 */
+  fill?: boolean
 }) {
   const [zoom, setZoom] = useState(false)
 
@@ -58,17 +61,32 @@ export function ZoomableImage({
       <button
         onClick={() => src && setZoom(true)}
         aria-label={`放大查看${alt}`}
-        className={`relative block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-line bg-card ${frameClass}`}
+        className={`relative block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-line bg-card ${
+          fill ? 'h-full min-h-0' : ''
+        } ${frameClass}`}
       >
         {src ? (
-          <img
-            src={src}
-            alt={alt}
-            className={heightClass ? `${heightClass} w-full object-contain` : imgClass}
-            loading="lazy"
-            decoding="async"
-            draggable={false}
-          />
+          fill ? (
+            <span className="absolute inset-0 flex items-center justify-center p-2">
+              <img
+                src={src}
+                alt={alt}
+                className="max-h-full max-w-full object-contain"
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+              />
+            </span>
+          ) : (
+            <img
+              src={src}
+              alt={alt}
+              className={heightClass ? `${heightClass} w-full object-contain` : imgClass}
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+            />
+          )
         ) : (
           <div className={`flex w-full items-center justify-center bg-paper ${heightClass ?? 'h-56'}`}>
             <span className="text-sm text-ink/35">待补</span>

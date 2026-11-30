@@ -40,41 +40,45 @@ function RowBlock({
   foot?: ReactNode
 }) {
   return (
-    <div className="mt-14 grid gap-6 first:mt-6 lg:grid-cols-[300px_minmax(0,1fr)]">
-      {/* 左窄列：角色信息 + 两张立绘小图纵排 */}
-      <div>
+    <div className="mt-14 grid gap-6 first:mt-6 lg:grid-cols-[300px_minmax(0,1fr)] lg:items-stretch">
+      {/* 左窄列：角色信息 + 两张立绘小图纵排（整体高度与右侧大图对齐） */}
+      <div className="flex flex-col">
         <div className="flex flex-wrap items-baseline gap-2">
           <h4 className="text-xl font-bold">{name}</h4>
           {meta}
         </div>
-        <div className="mt-3 space-y-4">
-          <figure>
-            <ZoomableImage
-              src={official}
-              alt={`${name} 原形象`}
-              badge={<Tag>原形象</Tag>}
-              heightClass="h-52"
-              imgClass="object-contain"
-              frameClass="rounded-xl"
-            />
-            <figcaption className="mt-2 text-xs text-ink/50">原形象 · 官方基准</figcaption>
+        <div className="mt-3 flex min-h-0 flex-1 flex-col justify-between gap-4">
+          <figure className="flex min-h-0 flex-1 flex-col">
+            <span className="min-h-0 flex-1">
+              <ZoomableImage
+                src={official}
+                alt={`${name} 原形象`}
+                badge={<Tag>原形象</Tag>}
+                fill
+                frameClass="rounded-xl"
+              />
+            </span>
+            <figcaption className="mt-2 shrink-0 text-xs text-ink/50">原形象 · 官方基准</figcaption>
           </figure>
-          <figure>
-            <ZoomableImage
-              src={optimized}
-              alt={`${name} IP美术资产优化全身立绘`}
-              badge={<Tag tone="teal">IP美术资产优化</Tag>}
-              heightClass="h-52"
-              imgClass="object-contain"
-              frameClass="rounded-xl"
-            />
-            <figcaption className="mt-2 text-xs text-ink/50">全身立绘 · IP美术资产设计优化</figcaption>
+          <figure className="flex min-h-0 flex-1 flex-col">
+            <span className="min-h-0 flex-1">
+              <ZoomableImage
+                src={optimized}
+                alt={`${name} IP美术资产优化全身立绘`}
+                badge={<Tag tone="teal">IP美术资产优化</Tag>}
+                fill
+                frameClass="rounded-xl"
+              />
+            </span>
+            <figcaption className="mt-2 shrink-0 text-xs text-ink/50">
+              全身立绘 · IP美术资产设计优化
+            </figcaption>
           </figure>
         </div>
       </div>
 
       {/* 右侧：四视图设定板大图横向置顶 */}
-      <figure>
+      <figure className="h-fit">
         <ZoomableImage
           src={board}
           alt={`${name} ${boardTag}`}
