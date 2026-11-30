@@ -8,11 +8,14 @@ interface Props {
   afterLabel?: string
 }
 
+const DRAG_THRESHOLD = 5 // px：位移超过此值算拖动，否则算点击
+
 /**
  * 原形象 ↔ 再设计 对比滑块。
- * 两层图像渲染在同一个「按 after 宽高比计算的内框」里，几何完全同步，
- * 上层（原形象）可完整盖住底层（再设计），不再错位露出。
- * 管线已把官方立绘 pad 到对应全身立绘的宽高比，两层比例一致。
+ * - 两层图像渲染在同一个「按 after 宽高比计算的内框」里，几何完全同步，
+ *   上层（原形象）可完整盖住底层（再设计），不再错位露出。
+ * - 交互：拖动 = 调节分割线（松手不会触发外层卡片的点击）；
+ *   纯点击 = 不动分割线，click 正常冒泡给外层卡片打开详情。
  */
 export default function CompareSlider({
   before,
@@ -25,6 +28,8 @@ export default function CompareSlider({
   const [ratio, setRatio] = useState<number | null>(null) // after 图 natural 宽高比
   const [box, setBox] = useState<{ w: number; h: number } | null>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
+  const drag = useRef<{ x0: number; moved: boolean } | null>(null)
+  const justDragged = useRef(false)
 
   // 容器尺寸或比例变化时，重算 contain 内框尺寸
   useEffect(() => {
@@ -44,13 +49,47 @@ export default function CompareSlider({
     return () => ro.disconnect()
   }, [ratio])
 
+  const clamp = (x: number) => Math.min(100, Math.max(0, x))
+
+  const onPointerDown = (e: React.PointerEvent) => {
+    drag.current = { x0: e.clientX, moved: false }
+    e.currentTarget.setPointerCapture(e.pointerId)
+  }
+  const onPointerMove = (e: React.PointerEvent) => {
+    const st = drag.current
+    if (!st) return
+    if (Math.abs(e.clientX - st.x0) > DRAG_THRESHOLD) st.moved = true
+    if (st.moved) {
+      const rect = wrapRef.current?.getBoundingClientRect()
+      if (rect) setV(clamp(((e.clientX - rect.left) / rect.width) * 100))
+    }
+  }
+  const onPointerUp = () => {
+    if (drag.current?.moved) {
+      // 拖动结束后的 click 不应冒泡给卡片（点击图片才进详情）
+      justDragged.current = true
+      setTimeout(() => (justDragged.current = false), 0)
+    }
+    drag.current = null
+  }
+  const onClickCapture = (e: React.MouseEvent) => {
+    if (justDragged.current) {
+      e.stopPropagation()
+      e.preventDefault()
+    }
+  }
+
   return (
     <div
       ref={wrapRef}
-      className="relative h-full w-full select-none overflow-hidden bg-white"
+      className="relative h-full w-full cursor-ew-resize select-none overflow-hidden bg-white"
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={onPointerUp}
+      onClickCapture={onClickCapture}
     >
       <div
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
         style={{ width: box?.w ?? '100%', height: box?.h ?? '100%' }}
       >
         <img
@@ -78,21 +117,22 @@ export default function CompareSlider({
         </div>
 
         {/* 分割线与手柄 */}
-        <div className="pointer-events-none absolute inset-y-0" style={{ left: `${v}%` }}>
+        <div className="absolute inset-y-0" style={{ left: `${v}%` }}>
           <div className="absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white/90 shadow-sm" />
           <div className="absolute top-1/2 flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[11px] font-bold text-ink shadow-md">
             ⇄
           </div>
         </div>
 
-        <span className="pointer-events-none absolute left-2 top-2 rounded-full bg-black/55 px-2 py-0.5 text-[11px] text-white">
+        <span className="absolute left-2 top-2 rounded-full bg-black/55 px-2 py-0.5 text-[11px] text-white">
           {beforeLabel}
         </span>
-        <span className="pointer-events-none absolute right-2 top-2 rounded-full bg-teal px-2 py-0.5 text-[11px] text-white">
+        <span className="absolute right-2 top-2 rounded-full bg-teal px-2 py-0.5 text-[11px] text-white">
           {afterLabel}
         </span>
       </div>
 
+      {/* 键盘可达性：视觉交互走 pointer，此 input 仅服务键盘用户 */}
       <input
         type="range"
         min={0}
@@ -100,9 +140,7 @@ export default function CompareSlider({
         value={v}
         aria-label={`对比滑块：${alt}`}
         onChange={(e) => setV(Number(e.target.value))}
-        onClick={(e) => e.stopPropagation()}
-        onPointerDown={(e) => e.stopPropagation()}
-        className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-0"
       />
     </div>
   )
