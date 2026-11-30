@@ -167,12 +167,20 @@ export default function Gallery() {
         </div>
       </div>
 
-      {active && <Lightbox character={active} onClose={() => setActive(null)} />}
+      {active && <Lightbox character={active} onClose={() => setActive(null)} forced={forced} />}
     </section>
   )
 }
 
-function Lightbox({ character: c, onClose }: { character: Character; onClose: () => void }) {
+function Lightbox({
+  character: c,
+  onClose,
+  forced,
+}: {
+  character: Character
+  onClose: () => void
+  forced: number | null
+}) {
   const [zoom, setZoom] = useState(false)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
