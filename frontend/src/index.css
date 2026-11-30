@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #201d1a;
+  --color-paper: #f6f4f0;
+  --color-card: #ffffff;
+  --color-line: #e5e0d8;
+  --color-teal: #0e7c86;
+  --color-teal-soft: #e3f1f2;
+  --color-amber: #c9701e;
+  --color-amber-soft: #f9efe3;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-paper text-ink antialiased;
+  font-family:
+    'PingFang SC',
+    'Hiragino Sans GB',
+    'Microsoft YaHei',
+    system-ui,
+    sans-serif;
+}

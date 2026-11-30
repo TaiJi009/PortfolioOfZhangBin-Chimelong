@@ -1,0 +1,66 @@
+const stats = [
+  { n: '14', label: '角色重设计' },
+  { n: '26', label: '张 AIGC 资产' },
+  { n: '2', label: '条 IP 轨' },
+  { n: '4', label: '视角设定板' },
+]
+
+export default function Hero() {
+  return (
+    <section id="top" className="overflow-hidden pt-28 pb-16 sm:pt-32">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
+        <div>
+          <span className="inline-block rounded-full border border-line bg-card px-3 py-1 text-xs text-ink/60">
+            长隆 · AI 美术师（资产设计）· 投递作品集
+          </span>
+          <h1 className="mt-5 text-4xl leading-tight font-bold sm:text-5xl">
+            长隆 IP 角色
+            <br />
+            <span className="text-teal">原形象 → AI 再设计</span> → 资产落地
+          </h1>
+          <p className="mt-5 max-w-xl leading-relaxed text-ink/70">
+            以「卡卡虎大冒险」「妹猪和朋友仔」两轨官方 IP 为对象：从原形象研究出发，
+            读懂比例、剪影与性格符号，再经 AI 管线完成演绎再设计，
+            输出全身立绘与三视图 / 四视图设定板，覆盖 14 个角色。
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a
+              href="#gallery"
+              className="rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper transition hover:bg-teal"
+            >
+              查看角色画廊 ↓
+            </a>
+            <a
+              href="#process"
+              className="rounded-full border border-line bg-card px-5 py-2.5 text-sm font-medium transition hover:border-teal hover:text-teal"
+            >
+              了解重设计流程
+            </a>
+          </div>
+          <dl className="mt-10 grid max-w-md grid-cols-4 gap-4">
+            {stats.map((s) => (
+              <div key={s.label} className="text-center sm:text-left">
+                <dt className="text-2xl font-bold text-teal">{s.n}</dt>
+                <dd className="mt-0.5 text-xs text-ink/60">{s.label}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <figure className="relative">
+          <div className="overflow-hidden rounded-2xl border border-line bg-card shadow-lg">
+            <img
+              src="assets/characters/xiaojingling/board.webp"
+              alt="小精灵 · 鲸鲨宝宝 · 四视图全家桶设定板"
+              className="w-full"
+              decoding="async"
+            />
+          </div>
+          <figcaption className="mt-3 text-center text-xs text-ink/55">
+            主视觉 · 小精灵（鲸鲨宝宝）设定板：四视图（含背面）+ 表情参考 + 线稿转面 + 3D 拓扑
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  )
+}
