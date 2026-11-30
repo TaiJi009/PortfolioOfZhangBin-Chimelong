@@ -30,16 +30,18 @@ export function Tag({
   )
 }
 
-/** 可点击全屏放大的图片（Esc / 点击遮罩关闭，含水印） */
+/** 可点击全屏放大的图片（Esc / 点击遮罩关闭，含水印）；传 w/h 保留宽高比占位，防加载塌陷 */
 export function ZoomableImage({
   src,
   alt,
   badge,
   caption,
   frameClass = '',
-  imgClass = 'w-full',
+  imgClass = 'w-full h-auto',
   heightClass,
   fill = false,
+  w,
+  h,
 }: {
   src: string | null
   alt: string
@@ -50,6 +52,9 @@ export function ZoomableImage({
   heightClass?: string
   /** 填充模式：图框撑满父容器高度（用于左右对齐布局），图完整居中显示 */
   fill?: boolean
+  /** 图片真实尺寸（来自 assets-meta）：写进 width/height 属性占位 */
+  w?: number
+  h?: number
 }) {
   const [zoom, setZoom] = useState(false)
 
@@ -82,7 +87,9 @@ export function ZoomableImage({
               <img
                 src={src}
                 alt={alt}
-                className="w-full object-contain lg:h-full"
+                width={w}
+                height={h}
+                className="h-auto w-full object-contain lg:h-full"
                 loading="lazy"
                 decoding="async"
                 draggable={false}
@@ -92,6 +99,8 @@ export function ZoomableImage({
             <img
               src={src}
               alt={alt}
+              width={w}
+              height={h}
               className={heightClass ? `${heightClass} w-full object-contain` : imgClass}
               loading="lazy"
               decoding="async"

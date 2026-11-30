@@ -90,6 +90,8 @@ function RowBlock({
               badge={<Tag>原形象</Tag>}
               fill
               frameClass="rounded-xl"
+              w={m?.official.w}
+              h={m?.official.h}
             />
             <figcaption className="mt-2 text-xs text-ink/50 lg:absolute lg:bottom-1.5 lg:left-2.5 lg:mt-0 lg:rounded lg:bg-paper/85 lg:px-1.5 lg:py-0.5 lg:text-[10px]">
               原形象 · 官方基准
@@ -105,6 +107,8 @@ function RowBlock({
               badge={<Tag tone="teal">IP美术资产优化</Tag>}
               fill
               frameClass="rounded-xl"
+              w={m?.optimized?.w}
+              h={m?.optimized?.h}
             />
             <figcaption className="mt-2 text-xs text-ink/50 lg:absolute lg:bottom-1.5 lg:left-2.5 lg:mt-0 lg:rounded lg:bg-paper/85 lg:px-1.5 lg:py-0.5 lg:text-[10px]">
               {optimizedCap}
@@ -123,6 +127,8 @@ function RowBlock({
               </Tag>
             }
             frameClass="rounded-2xl shadow-sm"
+            w={m?.board?.w}
+            h={m?.board?.h}
           />
           <figcaption className="mt-2 text-xs text-ink/50">{boardCap}</figcaption>
         </figure>
