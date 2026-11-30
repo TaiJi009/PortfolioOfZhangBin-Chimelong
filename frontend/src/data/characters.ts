@@ -70,7 +70,6 @@ export const characters: Character[] = [
     fullbody: `${A}/xiaojingling/fullbody.webp`,
     board: `${A}/xiaojingling/board.webp`,
     boardType: '四视图设定板',
-    note: '设定板含四视图（正/侧/背）、表情参考、线稿转面与 3D 模型拓扑。',
   },
   {
     id: 'jingshawang',
@@ -90,7 +89,7 @@ export const characters: Character[] = [
     official: `${A}/huazai/official.webp`,
     fullbody: `${A}/huazai/fullbody.webp`,
     board: `${A}/huazai/board.webp`,
-    boardType: '转面图设定板',
+    boardType: '四视图设定板',
   },
   {
     id: 'bailuwa',
@@ -121,7 +120,6 @@ export const characters: Character[] = [
     fullbody: `${A}/tudou/fullbody.webp`,
     board: `${A}/tudou/board.webp`,
     boardType: '三视图设定板',
-    note: '全身立绘为无护目镜版本。',
   },
   {
     id: 'guiboshi',
@@ -172,6 +170,5 @@ export const characters: Character[] = [
     fullbody: `${A}/dachui/fullbody.webp`,
     board: `${A}/dachui/board.webp`,
     boardType: '四视图设定板',
-    note: '现有设定板为小尺寸源图，高清版重制中。',
   },
 ]

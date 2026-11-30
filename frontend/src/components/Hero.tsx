@@ -47,16 +47,19 @@ export default function Hero() {
           </dl>
         </div>
 
-        <figure className="relative flex h-full flex-col justify-center">
-          <img
-            src="assets/meizhu/hero.webp"
-            alt="妹猪 · 毛发化资产优化（codex 版）三视图"
-            className="w-full"
-            decoding="async"
-            draggable={false}
-          />
-          <figcaption className="mt-3 shrink-0 text-center text-xs text-ink/55">
-            主视觉 · 妹猪（熊猫）毛发化资产优化 · 三视图（《妹猪和朋友仔》第一 IP 轨）
+        <figure className="relative flex h-full flex-col">
+          {/* 主视觉与左侧文案等高：按高度缩放、横向滑动浏览（初始居左） */}
+          <div className="min-h-0 flex-1 overflow-x-auto overflow-y-hidden">
+            <img
+              src="assets/meizhu/hero.webp"
+              alt="妹猪 · 艺术优化设计四视图设定板"
+              className="h-full w-auto"
+              decoding="async"
+              draggable={false}
+            />
+          </div>
+          <figcaption className="mt-3 shrink-0 text-xs text-ink/55">
+            主视觉 · 妹猪（熊猫）艺术优化设计 · 四视图设定板（《妹猪和朋友仔》第一 IP 轨）· 图可左右滑动
           </figcaption>
         </figure>
       </div>

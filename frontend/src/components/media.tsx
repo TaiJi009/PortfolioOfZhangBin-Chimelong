@@ -10,11 +10,21 @@ export function Watermark() {
   return <div aria-hidden className="pointer-events-none absolute inset-0 z-10" style={WM_STYLE} />
 }
 
-export function Tag({ children, tone = 'dark' }: { children: ReactNode; tone?: 'dark' | 'teal' | 'amber' }) {
+export function Tag({
+  children,
+  tone = 'dark',
+  pos = 'tl',
+}: {
+  children: ReactNode
+  tone?: 'dark' | 'teal' | 'amber'
+  /** 角标位置：tl=左上（默认），bl=左下（设定板类图避免遮挡板内顶部 logo） */
+  pos?: 'tl' | 'bl'
+}) {
   const cls =
     tone === 'teal' ? 'bg-teal text-white' : tone === 'amber' ? 'bg-amber text-white' : 'bg-black/55 text-white'
+  const posCls = pos === 'bl' ? 'bottom-3 left-3' : 'left-3 top-3'
   return (
-    <span className={`absolute left-3 top-3 z-10 rounded-full px-2.5 py-0.5 text-[11px] font-medium ${cls}`}>
+    <span className={`absolute ${posCls} z-10 rounded-full px-2.5 py-0.5 text-[11px] font-medium ${cls}`}>
       {children}
     </span>
   )
@@ -94,11 +104,6 @@ export function ZoomableImage({
         )}
         <Watermark />
         {badge}
-        {src && (
-          <span className="absolute bottom-2 right-2 z-20 rounded-full bg-black/55 px-2.5 py-1 text-[11px] text-white">
-            🔍 点击放大
-          </span>
-        )}
       </button>
       {caption && <figcaption className="mt-2 text-xs text-ink/50">{caption}</figcaption>}
 

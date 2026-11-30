@@ -113,7 +113,7 @@ declare -a FILES=(
   "jingshawang|05_鲸鲨王_鲸鲨|1_全身立绘.png|fullbody"
   "jingshawang|05_鲸鲨王_鲸鲨|2_四视图设定板.png|board"
   "huazai|06_华仔_海豚|1_全身立绘.png|fullbody"
-  "huazai|06_华仔_海豚|2_转面图设定板.png|board"
+  "huazai|06_华仔_海豚|2_四视图设定板.png|board"
   "bailuwa|07_白露娃_白鲸|1_全身立绘.png|fullbody"
   "bailuwa|07_白露娃_白鲸|2_四视图设定板.png|board"
   "sisi|08_思思_海狮|1_全身立绘.png|fullbody"
@@ -166,17 +166,17 @@ for row in "${ROSTER[@]}"; do
   else
     echo "  (缺 1_原片-全身图: $dir)"
   fi
-  # 原片三视图（2730x1536 宽幅 → 宽 1600；妹猪卡片滑块 before 层）
-  M4_PRE="$SRC_M4/$dir/1_原片三视图.png"
-  if [ -f "$M4_PRE" ]; then
+  # 原片三视图（宽幅 → 宽 1600；妹猪卡片滑块 before 层；"2"后缀为用户替换的新版，优先取用）
+  M4_PRE="$(ls "$SRC_M4/$dir"/1_原片三视图2.png "$SRC_M4/$dir"/1_原片三视图.png 2>/dev/null | head -1 || true)"
+  if [ -n "$M4_PRE" ]; then
     cwebp -quiet -q 82 -resize 1600 0 "$M4_PRE" -o "$OUT/meizhu4/${id}_pre.webp"
     printf "✓ meizhu4/%s_pre.webp\n" "$id"
   else
     echo "  (缺 1_原片三视图: $dir)"
   fi
-  # 毛发化三视图（2730x1536 宽幅 → 宽 1600；妹猪卡片滑块 after 层）
-  M4_SAN="$SRC_M4/$dir/2_毛发化再设计.png"
-  if [ -f "$M4_SAN" ]; then
+  # 艺术优化三视图（宽幅 → 宽 1600；妹猪卡片滑块 after 层；"2"后缀为替换新版，优先取用）
+  M4_SAN="$(ls "$SRC_M4/$dir"/2_毛发化再设计2.png "$SRC_M4/$dir"/2_毛发化再设计.png 2>/dev/null | head -1 || true)"
+  if [ -n "$M4_SAN" ]; then
     cwebp -quiet -q 82 -resize 1600 0 "$M4_SAN" -o "$OUT/meizhu4/${id}_san.webp"
     printf "✓ meizhu4/%s_san.webp\n" "$id"
   else

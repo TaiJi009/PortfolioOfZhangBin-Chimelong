@@ -65,12 +65,12 @@ export default function App() {
       <Nav />
       <SideNav items={route === 'overview' ? overviewNav : homeNav} />
       {route === 'overview' ? (
-        <main>
+        <main className="lg:pl-36 2xl:pl-40">
           <Overview />
           <Contact />
         </main>
       ) : (
-        <main>
+        <main className="lg:pl-36 2xl:pl-40">
           <Hero />
           <Process />
           <MeizhuTeaser />

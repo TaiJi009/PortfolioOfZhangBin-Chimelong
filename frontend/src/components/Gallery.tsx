@@ -55,6 +55,18 @@ export default function Gallery() {
               以官方立绘为原形象基准，逐角色完成「原形象 → IP美术资产设计优化 →
               全身立绘 + 视图设定板」的资产落地。
             </p>
+            {/* 原 IP 官网来源（可点击跳转） */}
+            <p className="mt-3 text-xs text-ink/50">
+              原 IP 来源：
+              <a
+                href="https://www.chimelong.com/group/star"
+                target="_blank"
+                rel="noreferrer"
+                className="ml-1 text-teal underline decoration-teal/40 transition hover:decoration-teal"
+              >
+                长隆集团官网 · 明星页（14 角色形象）↗
+              </a>
+            </p>
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap gap-2">
                 {filters.map((f) => (
@@ -275,9 +287,6 @@ function Lightbox({
                   draggable={false}
                 />
                 <Watermark />
-                <span className="absolute bottom-2 right-2 z-20 rounded-full bg-black/55 px-2.5 py-1 text-[11px] text-white">
-                  🔍 站内放大
-                </span>
               </button>
               <figcaption className="mt-2 text-xs text-ink/50">{c.boardType}</figcaption>
             </figure>
