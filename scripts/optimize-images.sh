@@ -70,25 +70,34 @@ for row in "${MAP[@]}"; do
   IFS='|' read -r id dir official <<< "$row"
   src="$SRC_OFFICIAL/$official"
   [ -f "$src" ] || { echo "✗ 缺源文件: $src"; exit 1; }
-  # 以全身立绘宽高比为目标画布，白底居中 pad（两层 contain 几何同步，根治错位露出）
+  # 以全身立绘画布为基准：①白底压平（透明图直接 pad/scale 会产生黑块）②等比放大到
+  # 覆盖画布后中央裁切——两层比例一致且两侧角色大小协调（官方源 550px 放大后仅用于网页展示）
   # 文件名动态匹配（部分角色为 1_全身立绘_无护目镜.png 等变体名）
   FB="$(ls "$SRC_AIGC/$dir"/1_全身立绘*.png 2>/dev/null | head -1)"
-  read -r FW FH <<< "$(sips -g pixelWidth -g pixelHeight "$FB" \
-    | awk '/pixelWidth/{w=$2}/pixelHeight/{h=$2}END{print w, h}')"
   read -r OW OH <<< "$(sips -g pixelWidth -g pixelHeight "$src" \
     | awk '/pixelWidth/{w=$2}/pixelHeight/{h=$2}END{print w, h}')"
+  # ① 压平透明为白底
+  ffmpeg -y -v error \
+    -f lavfi -i "color=c=white:s=${OW}x${OH}" \
+    -i "$src" \
+    -filter_complex "[1]format=rgba[b];[0][b]overlay=0:0" \
+    -frames:v 1 "$TMP/official_flat.png"
   use="$TMP/official_src.png"
-  if [ "$FW" -ge "$OW" ] && [ "$FH" -ge "$OH" ]; then
-    ffmpeg -y -v error -i "$src" \
-      -vf "pad=${FW}:${FH}:(ow-iw)/2:(oh-ih)/2:color=white" \
+  if [ -n "$FB" ] && [ -f "$FB" ]; then
+    read -r FW FH <<< "$(sips -g pixelWidth -g pixelHeight "$FB" \
+      | awk '/pixelWidth/{w=$2}/pixelHeight/{h=$2}END{print w, h}')"
+    # ② 放大覆盖 + 中央裁切到全身立绘比例
+    ffmpeg -y -v error -i "$TMP/official_flat.png" \
+      -vf "scale=${FW}:${FH}:force_original_aspect_ratio=increase,crop=${FW}:${FH}" \
       -frames:v 1 "$use"
+    dims="${FW}x${FH}"
   else
-    cp "$src" "$use"
-    echo "  (跳过 pad：官方图大于全身立绘画布 $id)"
+    cp "$TMP/official_flat.png" "$use"
+    dims="${OW}x${OH}"
+    echo "  (未找到全身立绘，仅压平: $id)"
   fi
-  # 白底压平 + 转 WebP（pad 已含白底；仍 flatten 以覆盖无 pad 分支）
   cwebp -quiet -q 85 "$use" -o "$OUT/characters/$id/official.webp"
-  printf "✓ %-40s %sx%s → %s\n" "characters/$id/official.webp" "$FW" "$FH" "$(du -h "$OUT/characters/$id/official.webp" | cut -f1)"
+  printf "✓ %-40s %s → %s\n" "characters/$id/official.webp" "$dims" "$(du -h "$OUT/characters/$id/official.webp" | cut -f1)"
 done
 
 echo "== AIGC 再设计资产 → fullbody/board.webp =="
@@ -132,7 +141,12 @@ convert "$SRC_MEIZHU/SC07_02末帧_17.09s_群像.png" "$OUT/meizhu/group.webp"
 convert "$IP/03_AIGC生成物/01_妹猪角色三视图/01_妹猪_熊猫/3_毛发化再设计（codex）.png" "$OUT/meizhu/hero.webp"
 
 echo "== 画廊展示 → showcase/ =="
-convert "$SRC_OFFICIAL/05_卡卡_形象图_凤凰网新闻.png" "$OUT/showcase/kaka_group.webp"
+GROUP_SRC="$SRC_OFFICIAL/05_卡卡_形象图_凤凰网新闻.png"
+if [ -f "$GROUP_SRC" ]; then
+  convert "$GROUP_SRC" "$OUT/showcase/kaka_group.webp"
+else
+  echo "  (跳过：群像图源不在原位置，保留现有 kaka_group.webp)"
+fi
 
 echo ""
 echo "总输出体积：$(du -sh "$OUT" | cut -f1)"
