@@ -5,7 +5,7 @@ import { Tag, ZoomableImage } from './media'
 /** 妹猪和朋友仔 · 9 角色名单（四视图资产来自 meizhu4/） */
 const meizhuRoster = [
   { id: 'meizhu', name: '妹猪', species: '熊猫', remark: '主角 · 另有 codex 版资产优化', hasSi: true },
-  { id: 'xiaoyezi', name: '小叶子', species: '考拉', remark: '', hasSi: false },
+  { id: 'xiaoyezi', name: '小叶子', species: '考拉', remark: '', hasSi: true },
   { id: 'weifeng', name: '威风', species: '大象', remark: '', hasSi: true },
   { id: 'coco', name: 'Coco', species: '黑猩猩', remark: '', hasSi: true },
   { id: 'huahua', name: '花花', species: '树懒', remark: '', hasSi: true },

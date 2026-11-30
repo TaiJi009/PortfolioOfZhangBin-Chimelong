@@ -174,9 +174,9 @@ for row in "${ROSTER[@]}"; do
   else
     echo "  (缺 2_毛发化再设计: $dir)"
   fi
-  # 毛发化四视图板（1774x887 native）
-  M4_SI="$SRC_M4/$dir/3_毛发化再设计.png"
-  if [ -f "$M4_SI" ]; then
+  # 毛发化四视图板（1774x887 native；兼容 png/jpeg 两种格式）
+  M4_SI="$(ls "$SRC_M4/$dir"/3_毛发化再设计.png "$SRC_M4/$dir"/3_毛发化再设计.jpeg 2>/dev/null | head -1 || true)"
+  if [ -n "$M4_SI" ]; then
     cwebp -quiet -q 85 "$M4_SI" -o "$OUT/meizhu4/${id}_si.webp"
     printf "✓ meizhu4/%s_si.webp\n" "$id"
   elif [ -f "$SRC_M4/$dir/3_毛发化再设计（codex）.png" ]; then

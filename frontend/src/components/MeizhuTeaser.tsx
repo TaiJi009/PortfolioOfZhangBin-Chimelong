@@ -3,7 +3,7 @@ import { ZoomableImage, Tag } from './media'
 /** 妹猪和朋友仔 · 9 角色名单（四视图板来自 meizhu4/，小叶子待补） */
 const roster = [
   { id: 'meizhu', name: '妹猪', hasSi: true },
-  { id: 'xiaoyezi', name: '小叶子', hasSi: false },
+  { id: 'xiaoyezi', name: '小叶子', hasSi: true },
   { id: 'weifeng', name: '威风', hasSi: true },
   { id: 'coco', name: 'Coco', hasSi: true },
   { id: 'huahua', name: '花花', hasSi: true },
