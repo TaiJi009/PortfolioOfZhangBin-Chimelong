@@ -166,7 +166,7 @@ for row in "${ROSTER[@]}"; do
 done
 
 echo "== 画廊展示 → showcase/ =="
-GROUP_SRC="$SRC_OFFICIAL/05_卡卡_形象图_凤凰网新闻.png"
+GROUP_SRC="$IP/02_角色素材/02_卡卡虎大冒险/00_卡卡虎大冒险_形象图_凤凰网新闻.png"
 if [ -f "$GROUP_SRC" ]; then
   convert "$GROUP_SRC" "$OUT/showcase/kaka_group.webp"
 else
