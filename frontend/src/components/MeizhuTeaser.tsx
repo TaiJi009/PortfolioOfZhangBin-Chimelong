@@ -1,19 +1,116 @@
-import { ZoomableImage, Tag } from './media'
+import { useEffect, useState } from 'react'
+import CompareSlider from './CompareSlider'
+import { Tag, ZoomableImage } from './media'
 
-/** 妹猪和朋友仔 · 9 角色名单（四视图板来自 meizhu4/，小叶子待补） */
+/** 妹猪和朋友仔 · 9 角色名单（资产来自 meizhu4/，9/9 齐配） */
 const roster = [
-  { id: 'meizhu', name: '妹猪', hasSi: true },
-  { id: 'xiaoyezi', name: '小叶子', hasSi: true },
-  { id: 'weifeng', name: '威风', hasSi: true },
-  { id: 'coco', name: 'Coco', hasSi: true },
-  { id: 'huahua', name: '花花', hasSi: true },
-  { id: 'zhuangzhuang', name: '壮壮', hasSi: true },
-  { id: 'sigua', name: '丝瓜', hasSi: true },
-  { id: 'nazong', name: '纳总', hasSi: true },
-  { id: 'liqiu', name: '立秋', hasSi: true },
+  { id: 'meizhu', name: '妹猪', species: '熊猫', remark: '主角 · 另有 codex 版资产优化' },
+  { id: 'xiaoyezi', name: '小叶子', species: '考拉', remark: '' },
+  { id: 'weifeng', name: '威风', species: '大象', remark: '' },
+  { id: 'coco', name: 'Coco', species: '黑猩猩', remark: '' },
+  { id: 'huahua', name: '花花', species: '树懒', remark: '' },
+  { id: 'zhuangzhuang', name: '壮壮', species: '山魈', remark: '' },
+  { id: 'sigua', name: '丝瓜', species: '小猴', remark: '' },
+  { id: 'nazong', name: '纳总', species: '长鼻猴', remark: '' },
+  { id: 'liqiu', name: '立秋', species: '犀牛', remark: '' },
 ]
 
+interface MeizhuMember {
+  id: string
+  name: string
+  species: string
+  remark: string
+}
+
+/** 妹猪角色详情灯箱：原片三视图 ↔ 毛发化三视图 对比 + 四视图设定板 */
+function MeizhuLightbox({
+  member: m,
+  onClose,
+}: {
+  member: MeizhuMember
+  onClose: () => void
+}) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    document.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [onClose])
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 sm:p-8"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${m.name} 角色详情`}
+    >
+      <div
+        className="max-h-full w-full max-w-5xl overflow-y-auto rounded-2xl bg-paper"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="sticky top-0 flex items-center justify-between border-b border-line bg-paper/95 px-5 py-3 backdrop-blur">
+          <div className="flex items-baseline gap-2">
+            <h3 className="text-lg font-bold">{m.name}</h3>
+            <span className="text-sm text-ink/55">{m.species} · 《妹猪和朋友仔》</span>
+          </div>
+          <button
+            onClick={onClose}
+            aria-label="关闭"
+            className="rounded-full border border-line bg-card px-3 py-1 text-sm transition hover:border-teal hover:text-teal"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div className="grid gap-6 p-5 lg:grid-cols-2">
+          <div>
+            <div className="h-64 overflow-hidden rounded-xl border border-line bg-white sm:h-72 lg:h-80">
+              <CompareSlider
+                before={`assets/meizhu4/${m.id}_pre.webp`}
+                after={`assets/meizhu4/${m.id}_san.webp`}
+                alt={m.name}
+                beforeLabel="原片三视图"
+                afterLabel="毛发化资产优化"
+              />
+            </div>
+            <p className="mt-2 text-xs text-ink/50">左侧拖动对比：原片三视图 ↔ 毛发化资产优化</p>
+          </div>
+          <figure>
+            <ZoomableImage
+              src={`assets/meizhu4/${m.id}_si.webp`}
+              alt={`${m.name} 四视图设定板`}
+              badge={<Tag tone="amber">四视图设定板</Tag>}
+              caption="四视图设定板 · 含背面视图/表情/线稿/拓扑"
+            />
+          </figure>
+        </div>
+
+        {m.remark && (
+          <div className="px-5 pb-3">
+            <p className="rounded-xl border border-amber/30 bg-amber-soft px-4 py-3 text-sm text-ink/75">
+              {m.remark}
+            </p>
+          </div>
+        )}
+        <div className="px-5 pb-5">
+          <p className="text-xs leading-relaxed text-ink/45">
+            官方形象版权归长隆集团所有；本页资产优化为个人求职投递用途的学习研究展示。
+          </p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export default function MeizhuTeaser() {
+  const [active, setActive] = useState<MeizhuMember | null>(null)
+
   return (
     <section id="meizhu" className="scroll-mt-20 border-y border-line bg-card/60 py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -25,13 +122,13 @@ export default function MeizhuTeaser() {
             <h2 className="mt-4 text-2xl font-bold sm:text-3xl">妹猪和朋友仔 · 毛发化资产优化</h2>
             <p className="mt-4 leading-relaxed text-ink/70">
               基于官方 AI 短片《妹猪和朋友仔》的 9 个角色，进行毛发质感与「动物城」倾向的
-              IP美术资产设计优化：原片形象、毛发化三视图与四视图设定板已全量上线，
+              IP美术资产设计优化：原片三视图 → 毛发化三视图 → 四视图设定板全量上线，
               真演绎版造型与背面视图持续优化中。
             </p>
             <ul className="mt-5 space-y-1.5 text-sm text-ink/60">
               <li>· 妹猪（熊猫顶流）· 小叶子（考拉）· 威风（大象）等 9 角色</li>
               <li>· 从动物习性推导动作与喜剧点（对标《疯狂动物城》表演感）</li>
-              <li>· 下方四视图设定板均可点击全屏放大查看</li>
+              <li>· 卡片可左右拖动对比原片与毛发化，点击查看四视图设定板</li>
             </ul>
           </div>
           <figure>
@@ -51,22 +148,45 @@ export default function MeizhuTeaser() {
           </figure>
         </div>
 
-        {/* 9 角色四视图设定板网格 */}
+        {/* 9 角色卡片网格：原片三视图 ↔ 毛发化三视图 对比滑块 */}
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {roster.map((m) => (
-            <figure key={m.id}>
-              <ZoomableImage
-                src={m.hasSi ? `assets/meizhu4/${m.id}_si.webp` : null}
-                alt={`${m.name} 四视图设定板`}
-                badge={<Tag tone="amber">{m.name} · 四视图设定板</Tag>}
-                heightClass="h-48"
-                imgClass="object-contain"
-                caption={m.hasSi ? `${m.name} · 毛发化四视图` : `${m.name} · 四视图待补`}
-              />
-            </figure>
+            <article
+              key={m.id}
+              className="group overflow-hidden rounded-2xl border border-line bg-card shadow-sm transition hover:shadow-md"
+            >
+              <button className="block w-full text-left" onClick={() => setActive(m)}>
+                <div className="relative aspect-[16/9]">
+                  <CompareSlider
+                    before={`assets/meizhu4/${m.id}_pre.webp`}
+                    after={`assets/meizhu4/${m.id}_san.webp`}
+                    alt={m.name}
+                    beforeLabel="原片三视图"
+                    afterLabel="毛发化资产优化"
+                    forced={null}
+                  />
+                </div>
+                <div className="border-t border-line p-3">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <h3 className="font-bold">{m.name}</h3>
+                    <span className="text-xs text-ink/50">{m.species}</span>
+                  </div>
+                  <div className="mt-2 flex flex-wrap gap-1">
+                    <span className="rounded-full bg-teal-soft px-2 py-0.5 text-[11px] text-teal">
+                      第二 IP 轨
+                    </span>
+                    <span className="rounded-full bg-paper px-2 py-0.5 text-[11px] text-ink/60">
+                      四视图设定板
+                    </span>
+                  </div>
+                </div>
+              </button>
+            </article>
           ))}
         </div>
       </div>
+
+      {active && <MeizhuLightbox member={active} onClose={() => setActive(null)} />}
     </section>
   )
 }

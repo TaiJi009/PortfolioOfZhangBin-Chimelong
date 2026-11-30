@@ -166,8 +166,16 @@ for row in "${ROSTER[@]}"; do
   else
     echo "  (缺 1_原片-全身图: $dir)"
   fi
-  # 毛发化三视图（2730x1536 宽幅 → 宽 1600）
-  M4_SAN="$SRC_M4/$dir/2_毛发化再设计.jpeg"
+  # 原片三视图（2730x1536 宽幅 → 宽 1600；妹猪卡片滑块 before 层）
+  M4_PRE="$SRC_M4/$dir/1_原片三视图.png"
+  if [ -f "$M4_PRE" ]; then
+    cwebp -quiet -q 82 -resize 1600 0 "$M4_PRE" -o "$OUT/meizhu4/${id}_pre.webp"
+    printf "✓ meizhu4/%s_pre.webp\n" "$id"
+  else
+    echo "  (缺 1_原片三视图: $dir)"
+  fi
+  # 毛发化三视图（2730x1536 宽幅 → 宽 1600；妹猪卡片滑块 after 层）
+  M4_SAN="$SRC_M4/$dir/2_毛发化再设计.png"
   if [ -f "$M4_SAN" ]; then
     cwebp -quiet -q 82 -resize 1600 0 "$M4_SAN" -o "$OUT/meizhu4/${id}_san.webp"
     printf "✓ meizhu4/%s_san.webp\n" "$id"
