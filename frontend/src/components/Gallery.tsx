@@ -230,12 +230,13 @@ function Lightbox({
         <div className="grid gap-6 p-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
           <div>
             {c.fullbody ? (
-            <div className="h-64 overflow-hidden rounded-xl border border-line bg-white sm:h-80 lg:h-60">
+            <div className="overflow-hidden rounded-xl border border-line bg-white">
               <CompareSlider
                 before={c.official}
                 after={c.fullbody}
                 alt={c.name}
                 forced={forced}
+                autoHeight
                 onSideClick={(side) => setZoomSrc(side === 'before' ? c.official : (c.fullbody ?? null))}
               />
             </div>

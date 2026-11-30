@@ -74,13 +74,14 @@ function MeizhuLightbox({
 
         <div className="grid gap-6 p-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
           <div>
-            <div className="h-64 overflow-hidden rounded-xl border border-line bg-white sm:h-72 lg:h-80">
+            <div className="overflow-hidden rounded-xl border border-line bg-white">
               <CompareSlider
                 before={`assets/meizhu4/${m.id}_pre.webp`}
                 after={`assets/meizhu4/${m.id}_san.webp`}
                 alt={m.name}
                 beforeLabel="原片三视图"
                 afterLabel="毛发化资产优化"
+                autoHeight
                 onSideClick={(side) =>
                   setZoomSrc(`assets/meizhu4/${m.id}_${side === 'before' ? 'pre' : 'san'}.webp`)
                 }

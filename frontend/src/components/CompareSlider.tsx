@@ -10,6 +10,8 @@ interface Props {
   forced?: number | null
   /** 灯箱内使用：纯点击（未拖动）落在某半边时回调该侧，事件不再冒泡给外层 */
   onSideClick?: (side: 'before' | 'after') => void
+  /** 自适应高度：容器按 after 图宽高比自动撑高（CSS aspect-ratio），图像左右撑满不留白 */
+  autoHeight?: boolean
 }
 
 const DRAG_THRESHOLD = 5 // px：位移超过此值算拖动，否则算点击
@@ -30,8 +32,10 @@ export default function CompareSlider({
   afterLabel = '资产优化',
   forced = null,
   onSideClick,
+  autoHeight = false,
 }: Props) {
   const [v, setV] = useState(50)
+  const [hy, setHy] = useState(50) // 手柄纵向位置（%），拖动时跟随鼠标 y
   const [ratio, setRatio] = useState<number | null>(null) // after 图 natural 宽高比
   const [box, setBox] = useState<{ w: number; h: number } | null>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
@@ -48,6 +52,7 @@ export default function CompareSlider({
     const el = wrapRef.current
     if (!el) return
     const fit = () => {
+      if (autoHeight) return // aspect-ratio 交给 CSS，内框直接铺满容器（无留白）
       const cw = el.clientWidth
       const ch = el.clientHeight
       if (!cw || !ch) return
@@ -59,7 +64,7 @@ export default function CompareSlider({
     const ro = new ResizeObserver(fit)
     ro.observe(el)
     return () => ro.disconnect()
-  }, [ratio])
+  }, [ratio, autoHeight])
 
   const clamp = (x: number) => Math.min(100, Math.max(0, x))
 
@@ -73,7 +78,13 @@ export default function CompareSlider({
     if (Math.abs(e.clientX - st.x0) > DRAG_THRESHOLD) st.moved = true
     if (st.moved) {
       const rect = wrapRef.current?.getBoundingClientRect()
-      if (rect) setV(clamp(((e.clientX - rect.left) / rect.width) * 100))
+      if (rect) {
+        setV(clamp(((e.clientX - rect.left) / rect.width) * 100))
+        // 手柄 y 轴跟随鼠标（相对 contain 内框居中位置）
+        const bh = box?.h ?? rect.height
+        const bTop = rect.top + (rect.height - bh) / 2
+        setHy(clamp(((e.clientY - bTop) / bh) * 100))
+      }
     }
   }
   const onPointerUp = () => {
@@ -105,7 +116,12 @@ export default function CompareSlider({
   return (
     <div
       ref={wrapRef}
-      className="relative h-full w-full cursor-ew-resize select-none overflow-hidden bg-white"
+      className={
+        autoHeight
+          ? 'relative w-full cursor-ew-resize select-none overflow-hidden bg-white'
+          : 'relative h-full w-full cursor-ew-resize select-none overflow-hidden bg-white'
+      }
+      style={autoHeight && ratio ? { aspectRatio: String(ratio) } : undefined}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
@@ -142,7 +158,10 @@ export default function CompareSlider({
         {/* 分割线与手柄 */}
         <div className="absolute inset-y-0" style={{ left: `${v}%` }}>
           <div className="absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white/90 shadow-sm" />
-          <div className="absolute top-1/2 flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[11px] font-bold text-ink shadow-md">
+          <div
+            className="absolute flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[11px] font-bold text-ink shadow-md"
+            style={{ top: `${hy}%` }}
+          >
             ⇄
           </div>
         </div>
