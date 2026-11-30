@@ -16,6 +16,22 @@
 /* 锚点定位不用 CSS 平滑滚动：长页图片异步加载会位移，平滑动画会追着移动目标跑偏；
    App 内的锚点跳转用瞬时定位 + 布局稳定校正（jumpTo）替代 */
 
+/* 主视觉右出血：抵消 main 右内边距（lg:36 / 2xl:40）+ section 右内边距 24px
+   + max-w-7xl 居中余量，精确延展到浏览器视口右缘（macOS 滚动条悬浮，100vw 无偏差） */
+.hero-bleed {
+  margin-right: 0;
+}
+@media (min-width: 1024px) {
+  .hero-bleed {
+    margin-right: calc(-168px - max(0px, (100vw - 1568px) / 2));
+  }
+}
+@media (min-width: 1536px) {
+  .hero-bleed {
+    margin-right: calc(-184px - max(0px, (100vw - 1600px) / 2));
+  }
+}
+
 /* 图片版权保护：禁选中、禁拖拽、禁 iOS 长按呼出菜单 */
 img {
   user-select: none;

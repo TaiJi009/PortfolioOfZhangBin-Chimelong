@@ -7,7 +7,7 @@ const stats = [
 
 export default function Hero() {
   return (
-    <section id="top" className="overflow-hidden pt-28 pb-16 sm:pt-32">
+    <section id="top" className="pt-28 pb-16 sm:pt-32">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-stretch">
         <div>
           <span className="inline-block rounded-full border border-line bg-card px-3 py-1 text-xs text-ink/60">
@@ -47,14 +47,13 @@ export default function Hero() {
           </dl>
         </div>
 
-        <figure className="relative flex h-full flex-col lg:-mr-[168px] 2xl:-mr-[184px]">
-          {/* 主视觉与左侧文案等高：按列高缩放，向右展开出血至浏览器右缘（无需滚动条）；
-              负右边距恰好抵消 main/section 的右内边距，不会产生页面横向滚动 */}
+        <figure className="relative flex h-full flex-col hero-bleed">
+          {/* 主视觉与左侧文案等高、向右展开出血至浏览器右缘；图片等比完整显示不裁切 */}
           <div className="relative min-h-0 flex-1 overflow-hidden">
             <img
               src="assets/meizhu/hero.webp"
               alt="妹猪 · 艺术优化设计四视图设定板"
-              className="w-full lg:absolute lg:inset-y-0 lg:left-0 lg:h-full lg:w-auto lg:max-w-none"
+              className="h-auto w-full lg:absolute lg:inset-y-0 lg:left-0 lg:h-full lg:w-auto lg:max-w-full lg:object-contain"
               decoding="async"
               draggable={false}
             />
