@@ -14,14 +14,14 @@ type Route = 'home' | 'overview'
 const homeNav: SideNavItem[] = [
   { href: '#top', label: '首页' },
   { href: '#process', label: '优化流程' },
-  { href: '#gallery', label: '角色画廊' },
   { href: '#meizhu', label: '妹猪系列' },
+  { href: '#gallery', label: '角色画廊' },
   { href: '#contact', label: '联系' },
 ]
 
 const overviewNav: SideNavItem[] = [
-  { href: '#ov-kaka', label: '卡卡虎大冒险' },
   { href: '#ov-meizhu', label: '妹猪和朋友仔' },
+  { href: '#ov-kaka', label: '卡卡虎大冒险' },
   { href: '#contact', label: '联系' },
 ]
 
@@ -73,8 +73,8 @@ export default function App() {
         <main>
           <Hero />
           <Process />
-          <Gallery />
           <MeizhuTeaser />
+          <Gallery />
           <Contact />
         </main>
       )}

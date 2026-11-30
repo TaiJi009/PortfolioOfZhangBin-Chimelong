@@ -19,13 +19,13 @@ export default function Hero() {
             <span className="text-teal">原形象 → IP美术资产设计优化</span> → 资产落地
           </h1>
           <p className="mt-5 max-w-xl leading-relaxed text-ink/70">
-            以「卡卡虎大冒险」「妹猪和朋友仔」两轨官方 IP 为对象：从原形象研究出发，
+            以「妹猪和朋友仔」「卡卡虎大冒险」两轨官方 IP 为对象：从原形象研究出发，
             读懂比例、剪影与性格符号，再经 AI 管线完成演绎优化，
             输出全身立绘与三视图 / 四视图设定板，覆盖 14 个角色。
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <a
-              href="#gallery"
+              href="#meizhu"
               className="rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper transition hover:bg-teal"
             >
               查看角色画廊 ↓
@@ -56,7 +56,7 @@ export default function Hero() {
             draggable={false}
           />
           <figcaption className="mt-3 shrink-0 text-center text-xs text-ink/55">
-            主视觉 · 妹猪（熊猫）毛发化资产优化 · 三视图（《妹猪和朋友仔》第二 IP 轨）
+            主视觉 · 妹猪（熊猫）毛发化资产优化 · 三视图（《妹猪和朋友仔》第一 IP 轨）
           </figcaption>
         </figure>
       </div>

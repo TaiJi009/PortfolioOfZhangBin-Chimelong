@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import CompareSlider from './CompareSlider'
-import { Tag, ZoomableImage } from './media'
+import { Tag, Watermark, ZoomableImage } from './media'
 
 /** 妹猪和朋友仔 · 9 角色名单（资产来自 meizhu4/，9/9 齐配） */
 const roster = [
@@ -30,9 +30,13 @@ function MeizhuLightbox({
   member: MeizhuMember
   onClose: () => void
 }) {
+  const [zoomSrc, setZoomSrc] = useState<string | null>(null) // 点击对比滑块半边 → 放大该侧整图
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
+      if (e.key !== 'Escape') return
+      if (zoomSrc) setZoomSrc(null) // 先关放大层，再关灯箱
+      else onClose()
     }
     document.addEventListener('keydown', onKey)
     document.body.style.overflow = 'hidden'
@@ -40,7 +44,7 @@ function MeizhuLightbox({
       document.removeEventListener('keydown', onKey)
       document.body.style.overflow = ''
     }
-  }, [onClose])
+  }, [onClose, zoomSrc])
 
   return (
     <div
@@ -51,7 +55,7 @@ function MeizhuLightbox({
       aria-label={`${m.name} 角色详情`}
     >
       <div
-        className="max-h-full w-full max-w-5xl overflow-y-auto rounded-2xl bg-paper"
+        className="max-h-full w-full overflow-y-auto rounded-2xl bg-paper"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="sticky top-0 flex items-center justify-between border-b border-line bg-paper/95 px-5 py-3 backdrop-blur">
@@ -68,7 +72,7 @@ function MeizhuLightbox({
           </button>
         </div>
 
-        <div className="grid gap-6 p-5 lg:grid-cols-2">
+        <div className="grid gap-6 p-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
           <div>
             <div className="h-64 overflow-hidden rounded-xl border border-line bg-white sm:h-72 lg:h-80">
               <CompareSlider
@@ -77,9 +81,14 @@ function MeizhuLightbox({
                 alt={m.name}
                 beforeLabel="原片三视图"
                 afterLabel="毛发化资产优化"
+                onSideClick={(side) =>
+                  setZoomSrc(`assets/meizhu4/${m.id}_${side === 'before' ? 'pre' : 'san'}.webp`)
+                }
               />
             </div>
-            <p className="mt-2 text-xs text-ink/50">左侧拖动对比：原片三视图 ↔ 毛发化资产优化</p>
+            <p className="mt-2 text-xs text-ink/50">
+              拖动对比：原片三视图 ↔ 毛发化资产优化 · 点击某侧可放大查看该图
+            </p>
           </div>
           <figure>
             <ZoomableImage
@@ -104,6 +113,33 @@ function MeizhuLightbox({
           </p>
         </div>
       </div>
+
+      {zoomSrc && (
+        <div
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-4 sm:p-10"
+          onClick={() => setZoomSrc(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${m.name} 对比图放大视图`}
+        >
+          <div className="relative max-h-full" onClick={(e) => e.stopPropagation()}>
+            <img
+              src={zoomSrc}
+              alt={`${m.name} 对比图放大`}
+              className="max-h-[88vh] w-auto max-w-full rounded-lg"
+              draggable={false}
+            />
+            <Watermark />
+            <button
+              onClick={() => setZoomSrc(null)}
+              aria-label="关闭放大视图"
+              className="absolute right-3 top-3 z-20 rounded-full bg-black/60 px-3 py-1.5 text-sm text-white transition hover:bg-black/80"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
@@ -117,7 +153,7 @@ export default function MeizhuTeaser() {
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <div>
             <span className="inline-block rounded-full bg-teal-soft px-3 py-1 text-xs font-medium text-teal">
-              第二 IP 轨 · 初版资产已上线
+              第一 IP 轨 · 初版资产已上线
             </span>
             <h2 className="mt-4 text-2xl font-bold sm:text-3xl">妹猪和朋友仔 · 毛发化资产优化</h2>
             <p className="mt-4 leading-relaxed text-ink/70">
@@ -133,17 +169,19 @@ export default function MeizhuTeaser() {
           </div>
           <figure>
             <div className="overflow-hidden rounded-2xl border border-line bg-card shadow-lg">
-              <img
-                src="assets/meizhu/group.webp"
-                alt="妹猪和朋友仔 · 群像帧"
+              {/* 版权保护：禁右键（全局）+ 禁下载按钮 + 禁画中画；preload="none" 按需加载 */}
+              <video
+                controls
+                preload="none"
+                poster="assets/meizhu/group.webp"
+                src="assets/meizhu/mv.mp4"
+                controlsList="nodownload"
+                disablePictureInPicture
                 className="w-full"
-                loading="lazy"
-                decoding="async"
-                draggable={false}
               />
             </div>
             <figcaption className="mt-3 text-center text-xs text-ink/55">
-              官方 AI 短片《妹猪和朋友仔》群像帧 · IP美术资产设计优化基准
+              官方 AI 短片《妹猪和朋友仔》MV 正片 · 点击播放（封面为群像帧）
             </figcaption>
           </figure>
         </div>
@@ -173,7 +211,7 @@ export default function MeizhuTeaser() {
                   </div>
                   <div className="mt-2 flex flex-wrap gap-1">
                     <span className="rounded-full bg-teal-soft px-2 py-0.5 text-[11px] text-teal">
-                      第二 IP 轨
+                      第一 IP 轨
                     </span>
                     <span className="rounded-full bg-paper px-2 py-0.5 text-[11px] text-ink/60">
                       四视图设定板

@@ -100,18 +100,46 @@ export default function Overview() {
       </span>
       <h2 className="mt-4 text-2xl font-bold sm:text-3xl">剧目资产展陈总表</h2>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink/60">
-        两个剧目角色资产从上到下逐一展陈：左侧为原形象与 IP美术资产设计优化对照，
-        右侧为四视图设定板整幅铺开；所有图片点击可全屏放大查看。
+        《妹猪和朋友仔》与《卡卡虎大冒险》两剧目角色资产从上到下逐一展陈：
+        左侧为原形象与 IP美术资产设计优化对照，右侧为四视图设定板整幅铺开；
+        所有图片点击可全屏放大查看。
       </p>
 
-      {/* 剧目一：卡卡虎大冒险 */}
+      {/* 剧目一：妹猪和朋友仔（IP 第一轨） */}
+      <div
+        id="ov-meizhu"
+        className="mt-10 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-8 scroll-mt-24"
+      >
+        <h3 className="text-xl font-bold">《妹猪和朋友仔》· 9 角色</h3>
+        <span className="inline-block rounded-full bg-amber-soft px-3 py-1 text-[11px] font-medium text-amber">
+          第一 IP 轨 · 初版完成 · 四视图已上线
+        </span>
+      </div>
+      {meizhuRoster.map((m) => (
+        <RowBlock
+          key={m.id}
+          name={m.name}
+          meta={<span className="text-sm text-ink/55">{m.species}</span>}
+          official={`assets/meizhu4/${m.id}_official.webp`}
+          optimized={`assets/meizhu4/${m.id}_san.webp`}
+          board={m.hasSi ? `assets/meizhu4/${m.id}_si.webp` : null}
+          boardTag="四视图设定板"
+          boardCap={m.hasSi ? '毛发化四视图设定板' : '四视图待补'}
+          foot={m.remark ? <p className="text-xs text-amber">{m.remark}</p> : undefined}
+        />
+      ))}
+      <p className="mt-6 rounded-xl border border-line bg-paper px-4 py-3 text-xs text-ink/60">
+        规划：真演绎版造型、背面视图与一致性攻关推进中，完成后在主页画廊正式上线。
+      </p>
+
+      {/* 剧目二：卡卡虎大冒险（IP 第二轨） */}
       <div
         id="ov-kaka"
-        className="mt-10 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-8 scroll-mt-24"
+        className="mt-16 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-8 scroll-mt-24"
       >
         <h3 className="text-xl font-bold">《卡卡虎大冒险》· 14 角色</h3>
         <span className="inline-block rounded-full bg-teal-soft px-3 py-1 text-[11px] font-medium text-teal">
-          已完成 · 资产齐配
+          第二 IP 轨 · 已完成 · 资产齐配
         </span>
       </div>
       {characters.map((c) => (
@@ -136,33 +164,6 @@ export default function Overview() {
       <p className="mt-6 rounded-xl border border-line bg-paper px-4 py-3 text-xs text-ink/60">
         规划：14/14 角色已完成「原形象 → IP美术资产设计优化 → 资产化」全流程；下一步为 14 大锤设定板高清重制
         与风格矩阵扩展。
-      </p>
-
-      {/* 剧目二：妹猪和朋友仔 */}
-      <div
-        id="ov-meizhu"
-        className="mt-16 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-8 scroll-mt-24"
-      >
-        <h3 className="text-xl font-bold">《妹猪和朋友仔》· 9 角色</h3>
-        <span className="inline-block rounded-full bg-amber-soft px-3 py-1 text-[11px] font-medium text-amber">
-          初版完成 · 四视图已上线
-        </span>
-      </div>
-      {meizhuRoster.map((m) => (
-        <RowBlock
-          key={m.id}
-          name={m.name}
-          meta={<span className="text-sm text-ink/55">{m.species}</span>}
-          official={`assets/meizhu4/${m.id}_official.webp`}
-          optimized={`assets/meizhu4/${m.id}_san.webp`}
-          board={m.hasSi ? `assets/meizhu4/${m.id}_si.webp` : null}
-          boardTag="四视图设定板"
-          boardCap={m.hasSi ? '毛发化四视图设定板' : '四视图待补'}
-          foot={m.remark ? <p className="text-xs text-amber">{m.remark}</p> : undefined}
-        />
-      ))}
-      <p className="mt-6 rounded-xl border border-line bg-paper px-4 py-3 text-xs text-ink/60">
-        规划：真演绎版造型、背面视图与一致性攻关推进中，完成后在主页画廊正式上线。
       </p>
     </section>
   )

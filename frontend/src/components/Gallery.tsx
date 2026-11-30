@@ -41,7 +41,7 @@ export default function Gallery() {
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <div>
             <span className="inline-block rounded-full bg-teal-soft px-3 py-1 text-xs font-medium text-teal">
-              主 IP 轨 · 已上线
+              第二 IP 轨 · 已上线
             </span>
             <h2 className="mt-4 text-2xl font-bold sm:text-3xl">
               《卡卡虎大冒险》· 角色IP美术资产优化
@@ -182,10 +182,12 @@ function Lightbox({
   forced: number | null
 }) {
   const [zoom, setZoom] = useState(false)
+  const [zoomSrc, setZoomSrc] = useState<string | null>(null) // 对比滑块点击半边 → 放大该侧整图
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
-      if (zoom) setZoom(false)
+      if (zoomSrc) setZoomSrc(null)
+      else if (zoom) setZoom(false)
       else onClose()
     }
     document.addEventListener('keydown', onKey)
@@ -194,7 +196,7 @@ function Lightbox({
       document.removeEventListener('keydown', onKey)
       document.body.style.overflow = ''
     }
-  }, [onClose, zoom])
+  }, [onClose, zoom, zoomSrc])
 
   return (
     <div
@@ -205,7 +207,7 @@ function Lightbox({
       aria-label={`${c.name} 角色详情`}
     >
       <div
-        className="max-h-full w-full max-w-5xl overflow-y-auto rounded-2xl bg-paper"
+        className="max-h-full w-full overflow-y-auto rounded-2xl bg-paper"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="sticky top-0 flex items-center justify-between border-b border-line bg-paper/95 px-5 py-3 backdrop-blur">
@@ -225,11 +227,17 @@ function Lightbox({
         </div>
 
         {/* 左右布局：左边原形象↔资产优化对比，右边设定板 */}
-        <div className="grid gap-6 p-5 lg:grid-cols-2">
+        <div className="grid gap-6 p-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
           <div>
             {c.fullbody ? (
             <div className="h-64 overflow-hidden rounded-xl border border-line bg-white sm:h-80 lg:h-60">
-              <CompareSlider before={c.official} after={c.fullbody} alt={c.name} forced={forced} />
+              <CompareSlider
+                before={c.official}
+                after={c.fullbody}
+                alt={c.name}
+                forced={forced}
+                onSideClick={(side) => setZoomSrc(side === 'before' ? c.official : (c.fullbody ?? null))}
+              />
             </div>
             ) : (
               <div className="h-64 overflow-hidden rounded-xl border border-line bg-white sm:h-80 lg:h-60">
@@ -244,7 +252,9 @@ function Lightbox({
               </div>
             )}
             <p className="mt-2 text-xs text-ink/50">
-              {c.fullbody ? '左侧拖动对比：原形象 ↔ 资产优化' : '原形象（全身立绘制作中）'}
+              {c.fullbody
+                ? '拖动对比：原形象 ↔ 资产优化 · 点击某侧可放大查看该图'
+                : '原形象（全身立绘制作中）'}
             </p>
           </div>
 
@@ -306,6 +316,33 @@ function Lightbox({
             <Watermark />
             <button
               onClick={() => setZoom(false)}
+              aria-label="关闭放大视图"
+              className="absolute right-3 top-3 z-20 rounded-full bg-black/60 px-3 py-1.5 text-sm text-white transition hover:bg-black/80"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      )}
+
+      {zoomSrc && (
+        <div
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-4 sm:p-10"
+          onClick={() => setZoomSrc(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${c.name} 对比图放大视图`}
+        >
+          <div className="relative max-h-full" onClick={(e) => e.stopPropagation()}>
+            <img
+              src={zoomSrc}
+              alt={`${c.name} 对比图放大`}
+              className="max-h-[88vh] w-auto max-w-full rounded-lg"
+              draggable={false}
+            />
+            <Watermark />
+            <button
+              onClick={() => setZoomSrc(null)}
               aria-label="关闭放大视图"
               className="absolute right-3 top-3 z-20 rounded-full bg-black/60 px-3 py-1.5 text-sm text-white transition hover:bg-black/80"
             >

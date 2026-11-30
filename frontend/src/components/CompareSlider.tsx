@@ -8,6 +8,8 @@ interface Props {
   afterLabel?: string
   /** 全局联动值：非 null 时滑块统一切到该位置（0=原形象，100=资产优化） */
   forced?: number | null
+  /** 灯箱内使用：纯点击（未拖动）落在某半边时回调该侧，事件不再冒泡给外层 */
+  onSideClick?: (side: 'before' | 'after') => void
 }
 
 const DRAG_THRESHOLD = 5 // px：位移超过此值算拖动，否则算点击
@@ -27,6 +29,7 @@ export default function CompareSlider({
   beforeLabel = '原形象',
   afterLabel = '资产优化',
   forced = null,
+  onSideClick,
 }: Props) {
   const [v, setV] = useState(50)
   const [ratio, setRatio] = useState<number | null>(null) // after 图 natural 宽高比
@@ -85,6 +88,17 @@ export default function CompareSlider({
     if (justDragged.current) {
       e.stopPropagation()
       e.preventDefault()
+    } else if (onSideClick) {
+      // 灯箱模式：点击落在哪半边就放大查看哪一侧整图（不冒泡给外层卡片）
+      const rect = wrapRef.current?.getBoundingClientRect()
+      if (!rect) return
+      const bw = box?.w ?? rect.width // contain 内框宽（分割线按它定位）
+      const boxLeft = rect.left + (rect.width - bw) / 2
+      const side: 'before' | 'after' =
+        e.clientX < boxLeft + (bw * v) / 100 ? 'before' : 'after'
+      e.stopPropagation()
+      e.preventDefault()
+      onSideClick(side)
     }
   }
 
