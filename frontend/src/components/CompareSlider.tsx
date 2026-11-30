@@ -19,7 +19,7 @@ export default function CompareSlider({
   const [v, setV] = useState(50)
 
   return (
-    <div className="relative h-full w-full cursor-ew-resize select-none overflow-hidden bg-[#efece7]">
+    <div className="relative h-full w-full cursor-ew-resize select-none overflow-hidden bg-white">
       <img
         src={after}
         alt={alt}

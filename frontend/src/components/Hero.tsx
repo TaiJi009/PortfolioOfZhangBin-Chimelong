@@ -1,6 +1,6 @@
 const stats = [
   { n: '14', label: '角色重设计' },
-  { n: '26', label: '张 AIGC 资产' },
+  { n: '28', label: '张 AIGC 资产' },
   { n: '2', label: '条 IP 轨' },
   { n: '4', label: '视角设定板' },
 ]

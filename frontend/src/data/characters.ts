@@ -67,9 +67,10 @@ export const characters: Character[] = [
     species: '鲸鲨宝宝',
     group: 'ocean',
     official: `${A}/xiaojingling/official.webp`,
+    fullbody: `${A}/xiaojingling/fullbody.webp`,
     board: `${A}/xiaojingling/board.webp`,
     boardType: '四视图全家桶设定板',
-    note: '设定板含四视图（正/侧/背）、表情参考、线稿转面与 3D 模型拓扑；全身立绘待补生成，画面内名称待修正。',
+    note: '设定板含四视图（正/侧/背）、表情参考、线稿转面与 3D 模型拓扑；无护目镜版本，画面内名称待修正。',
   },
   {
     id: 'jingshawang',
@@ -168,8 +169,9 @@ export const characters: Character[] = [
     species: '锤头鲨',
     group: 'ocean',
     official: `${A}/dachui/official.webp`,
+    fullbody: `${A}/dachui/fullbody.webp`,
     board: `${A}/dachui/board.webp`,
     boardType: '四视图设定板',
-    note: '全身立绘待补生成；现有设定板为小尺寸源图，高清版重制中。',
+    note: '现有设定板为小尺寸源图，高清版重制中。',
   },
 ]

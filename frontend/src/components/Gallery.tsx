@@ -22,28 +22,32 @@ export default function Gallery() {
   return (
     <section id="gallery" className="scroll-mt-20 py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2 className="text-2xl font-bold sm:text-3xl">角色资产画廊</h2>
-            <p className="mt-2 text-sm text-ink/60">
-              每张卡片可左右拖动对比原形象与再设计，点击查看设定板大图。
-            </p>
-          </div>
-          <div className="flex gap-2">
-            {filters.map((f) => (
-              <button
-                key={f.key}
-                onClick={() => setFilter(f.key)}
-                className={`rounded-full border px-4 py-1.5 text-sm transition ${
-                  filter === f.key
-                    ? 'border-ink bg-ink text-paper'
-                    : 'border-line bg-card text-ink/70 hover:border-teal hover:text-teal'
-                }`}
-              >
-                {f.label}
-              </button>
-            ))}
-          </div>
+        <div>
+          <span className="inline-block rounded-full bg-teal-soft px-3 py-1 text-xs font-medium text-teal">
+            主 IP 轨 · 《卡卡虎大冒险》
+          </span>
+          <h2 className="mt-4 text-2xl font-bold sm:text-3xl">角色资产画廊 · 14 角色全覆盖</h2>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink/70">
+            长隆原创动画《卡卡虎大冒险》剧目角色：卡卡、琦琦、波比三位陆地主角，
+            与鲸鲨王、华仔、白露娃、土豆先生等 11 位海洋王国角色。
+            以官方立绘为原形象基准，逐角色完成「原形象 → AI 演绎再设计 → 全身立绘 + 视图设定板」的资产落地；
+            每张卡片可左右拖动对比，点击查看设定板大图。
+          </p>
+        </div>
+        <div className="mt-6 flex flex-wrap gap-2">
+          {filters.map((f) => (
+            <button
+              key={f.key}
+              onClick={() => setFilter(f.key)}
+              className={`rounded-full border px-4 py-1.5 text-sm transition ${
+                filter === f.key
+                  ? 'border-ink bg-ink text-paper'
+                  : 'border-line bg-card text-ink/70 hover:border-teal hover:text-teal'
+              }`}
+            >
+              {f.label}
+            </button>
+          ))}
         </div>
 
         <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
