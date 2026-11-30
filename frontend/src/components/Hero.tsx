@@ -48,12 +48,12 @@ export default function Hero() {
         </div>
 
         <figure className="relative flex h-full flex-col">
-          {/* 主视觉与左侧文案等高：按高度缩放、横向滑动浏览（初始居左） */}
-          <div className="min-h-0 flex-1 overflow-x-auto overflow-y-hidden">
+          {/* 主视觉与左侧文案等高：绝对定位图不参与行高计算，按列高缩放、横向滑动（初始居左） */}
+          <div className="relative min-h-0 flex-1 overflow-x-auto overflow-y-hidden">
             <img
               src="assets/meizhu/hero.webp"
               alt="妹猪 · 艺术优化设计四视图设定板"
-              className="h-full w-auto max-w-none"
+              className="absolute inset-y-0 left-0 h-full w-auto max-w-none"
               decoding="async"
               draggable={false}
             />
