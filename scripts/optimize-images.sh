@@ -137,8 +137,33 @@ for row in "${FILES[@]}"; do
 done
 
 echo "== 妹猪 → meizhu/ =="
-convert "$SRC_MEIZHU/SC07_02末帧_17.09s_群像.png" "$OUT/meizhu/group.webp"
+convert "$SRC_MEIZHU/SC07_01首帧_13.12s_群像.png" "$OUT/meizhu/group.webp"
 convert "$IP/03_AIGC生成物/01_妹猪角色三视图/01_妹猪_熊猫/3_毛发化再设计（codex）.png" "$OUT/meizhu/hero.webp"
+
+echo "== 妹猪角色对比缩略 → meizhu/roster/（总览表用，高 ≤420px）=="
+SRC_ROSTER="$IP/03_AIGC生成物/01_妹猪角色三视图"
+ROSTER=(
+  "meizhu|01_妹猪_熊猫"
+  "xiaoyezi|02_小叶子_考拉"
+  "weifeng|03_威风_大象"
+  "coco|04_Coco_黑猩猩"
+  "huahua|05_花花_树懒"
+  "zhuangzhuang|06_壮壮_山魈"
+  "sigua|07_丝瓜_小猴"
+  "nazong|08_纳总_长鼻"
+  "liqiu|09_立秋_犀牛"
+)
+for row in "${ROSTER[@]}"; do
+  IFS='|' read -r id dir <<< "$row"
+  for pair in "1_原片形象.jpeg:before" "2_毛发化再设计.jpeg:after"; do
+    IFS=':' read -r src slot <<< "$pair"
+    f="$SRC_ROSTER/$dir/$src"
+    [ -f "$f" ] || { echo "✗ 缺源文件: $f"; exit 1; }
+    mkdir -p "$OUT/meizhu/roster"
+    cwebp -quiet -q 82 -resize 0 420 "$f" -o "$OUT/meizhu/roster/${id}_${slot}.webp"
+    printf "✓ meizhu/roster/%s_%s.webp → %s\n" "$id" "$slot" "$(du -h "$OUT/meizhu/roster/${id}_${slot}.webp" | cut -f1)"
+  done
+done
 
 echo "== 画廊展示 → showcase/ =="
 GROUP_SRC="$SRC_OFFICIAL/05_卡卡_形象图_凤凰网新闻.png"

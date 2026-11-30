@@ -6,6 +6,8 @@ interface Props {
   alt: string
   beforeLabel?: string
   afterLabel?: string
+  /** 全局联动值：非 null 时滑块统一切到该位置（0=原形象，100=再设计） */
+  forced?: number | null
 }
 
 const DRAG_THRESHOLD = 5 // px：位移超过此值算拖动，否则算点击
@@ -16,6 +18,7 @@ const DRAG_THRESHOLD = 5 // px：位移超过此值算拖动，否则算点击
  *   上层（原形象）可完整盖住底层（再设计），不再错位露出。
  * - 交互：拖动 = 调节分割线（松手不会触发外层卡片的点击）；
  *   纯点击 = 不动分割线，click 正常冒泡给外层卡片打开详情。
+ * - forced：受全局「原形象/再设计」按钮控制，一键统一切换所有滑块。
  */
 export default function CompareSlider({
   before,
@@ -23,6 +26,7 @@ export default function CompareSlider({
   alt,
   beforeLabel = '原形象',
   afterLabel = '再设计',
+  forced = null,
 }: Props) {
   const [v, setV] = useState(50)
   const [ratio, setRatio] = useState<number | null>(null) // after 图 natural 宽高比
@@ -30,6 +34,11 @@ export default function CompareSlider({
   const wrapRef = useRef<HTMLDivElement>(null)
   const drag = useRef<{ x0: number; moved: boolean } | null>(null)
   const justDragged = useRef(false)
+
+  // 全局联动：forced 变化时统一切换
+  useEffect(() => {
+    if (forced !== null) setV(forced)
+  }, [forced])
 
   // 容器尺寸或比例变化时，重算 contain 内框尺寸
   useEffect(() => {

@@ -3,6 +3,7 @@ import CompareSlider from './CompareSlider'
 import { characters, groupMeta, type Character, type Group } from '../data/characters'
 
 type Filter = 'all' | Group
+type ViewMode = 'free' | 'before' | 'after'
 
 const filters: { key: Filter; label: string }[] = [
   { key: 'all', label: '全部 14 角色' },
@@ -26,8 +27,13 @@ function matches(c: Character, f: Filter) {
 
 export default function Gallery() {
   const [filter, setFilter] = useState<Filter>('all')
+  const [viewMode, setViewMode] = useState<ViewMode>('free')
   const [active, setActive] = useState<Character | null>(null)
   const shown = characters.filter((c) => matches(c, filter))
+  // 全局对比联动：一键让所有卡片滑块切到原形象(0)或再设计(100)
+  const forced = viewMode === 'before' ? 0 : viewMode === 'after' ? 100 : null
+  const toggleView = (m: Exclude<ViewMode, 'free'>) =>
+    setViewMode((cur) => (cur === m ? 'free' : m))
 
   return (
     <section id="gallery" className="scroll-mt-20 py-16">
@@ -49,20 +55,47 @@ export default function Gallery() {
               以官方立绘为原形象基准，逐角色完成「原形象 → AI 演绎再设计 →
               全身立绘 + 视图设定板」的资产落地。
             </p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {filters.map((f) => (
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap gap-2">
+                {filters.map((f) => (
+                  <button
+                    key={f.key}
+                    onClick={() => setFilter(f.key)}
+                    className={`rounded-full border px-4 py-1.5 text-sm transition ${
+                      filter === f.key
+                        ? 'border-ink bg-ink text-paper'
+                        : 'border-line bg-card text-ink/70 hover:border-teal hover:text-teal'
+                    }`}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-xs text-ink/45">一键切换</span>
                 <button
-                  key={f.key}
-                  onClick={() => setFilter(f.key)}
+                  onClick={() => toggleView('before')}
+                  aria-pressed={viewMode === 'before'}
                   className={`rounded-full border px-4 py-1.5 text-sm transition ${
-                    filter === f.key
-                      ? 'border-ink bg-ink text-paper'
+                    viewMode === 'before'
+                      ? 'border-amber bg-amber text-white'
+                      : 'border-line bg-card text-ink/70 hover:border-amber hover:text-amber'
+                  }`}
+                >
+                  原形象
+                </button>
+                <button
+                  onClick={() => toggleView('after')}
+                  aria-pressed={viewMode === 'after'}
+                  className={`rounded-full border px-4 py-1.5 text-sm transition ${
+                    viewMode === 'after'
+                      ? 'border-teal bg-teal text-white'
                       : 'border-line bg-card text-ink/70 hover:border-teal hover:text-teal'
                   }`}
                 >
-                  {f.label}
+                  再设计
                 </button>
-              ))}
+              </div>
             </div>
           </div>
           <figure>
@@ -91,7 +124,12 @@ export default function Gallery() {
               <button className="block w-full text-left" onClick={() => setActive(c)}>
                 <div className="relative aspect-[4/5]">
                   {c.fullbody ? (
-                    <CompareSlider before={c.official} after={c.fullbody} alt={c.name} />
+                    <CompareSlider
+                      before={c.official}
+                      after={c.fullbody}
+                      alt={c.name}
+                      forced={forced}
+                    />
                   ) : (
                     <>
                       <img
@@ -182,9 +220,9 @@ function Lightbox({ character: c, onClose }: { character: Character; onClose: ()
         <div className="grid gap-6 p-5 lg:grid-cols-2">
           <div>
             {c.fullbody ? (
-              <div className="h-64 overflow-hidden rounded-xl border border-line bg-white sm:h-80 lg:h-full lg:min-h-80">
-                <CompareSlider before={c.official} after={c.fullbody} alt={c.name} />
-              </div>
+            <div className="h-64 overflow-hidden rounded-xl border border-line bg-white sm:h-80 lg:h-full lg:min-h-80">
+              <CompareSlider before={c.official} after={c.fullbody} alt={c.name} forced={forced} />
+            </div>
             ) : (
               <div className="h-64 overflow-hidden rounded-xl border border-line bg-white sm:h-80 lg:h-full lg:min-h-80">
                 <img

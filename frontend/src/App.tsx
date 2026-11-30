@@ -2,6 +2,7 @@ import Nav from './components/Nav'
 import Hero from './components/Hero'
 import Process from './components/Process'
 import Gallery from './components/Gallery'
+import Overview from './components/Overview'
 import MeizhuTeaser from './components/MeizhuTeaser'
 import Contact from './components/Contact'
 
@@ -17,6 +18,7 @@ export default function App() {
         <Hero />
         <Process />
         <Gallery />
+        <Overview />
         <MeizhuTeaser />
         <Contact />
       </main>
