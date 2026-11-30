@@ -15,7 +15,7 @@ export default function Hero() {
           <span className="inline-block self-start rounded-full border border-line bg-card px-3 py-1 text-xs tracking-wide text-ink/60">
             长隆 · AI 美术师（资产设计）· 投递作品集
           </span>
-          <h1 className="mt-6 text-4xl leading-[1.12] font-bold sm:text-6xl">
+          <h1 className="mt-5 text-3xl leading-[1.18] font-bold sm:text-5xl">
             长隆 IP 角色
             <br />
             <span className="text-red">IP 美术资产设计</span>
