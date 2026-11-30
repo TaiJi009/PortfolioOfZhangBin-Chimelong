@@ -1,17 +1,17 @@
 import type { ReactNode } from 'react'
-import { characters, groupMeta, type Character } from '../data/characters'
+import { characters, groupMeta } from '../data/characters'
 
-/** 妹猪和朋友仔 · 9 角色名单（对比图来自 meizhu/roster/） */
+/** 妹猪和朋友仔 · 9 角色名单（四视图资产来自 meizhu4/） */
 const meizhuRoster = [
-  { id: 'meizhu', name: '妹猪', species: '熊猫', remark: '主角 · 另有 codex 版再设计' },
-  { id: 'xiaoyezi', name: '小叶子', species: '考拉', remark: '' },
-  { id: 'weifeng', name: '威风', species: '大象', remark: '' },
-  { id: 'coco', name: 'Coco', species: '黑猩猩', remark: '' },
-  { id: 'huahua', name: '花花', species: '树懒', remark: '' },
-  { id: 'zhuangzhuang', name: '壮壮', species: '山魈', remark: '' },
-  { id: 'sigua', name: '丝瓜', species: '小猴', remark: '' },
-  { id: 'nazong', name: '纳总', species: '长鼻猴', remark: '' },
-  { id: 'liqiu', name: '立秋', species: '犀牛', remark: '' },
+  { id: 'meizhu', name: '妹猪', species: '熊猫', remark: '主角 · 另有 codex 版资产优化', hasSi: true },
+  { id: 'xiaoyezi', name: '小叶子', species: '考拉', remark: '', hasSi: false },
+  { id: 'weifeng', name: '威风', species: '大象', remark: '', hasSi: true },
+  { id: 'coco', name: 'Coco', species: '黑猩猩', remark: '', hasSi: true },
+  { id: 'huahua', name: '花花', species: '树懒', remark: '', hasSi: true },
+  { id: 'zhuangzhuang', name: '壮壮', species: '山魈', remark: '', hasSi: true },
+  { id: 'sigua', name: '丝瓜', species: '小猴', remark: '', hasSi: true },
+  { id: 'nazong', name: '纳总', species: '长鼻猴', remark: '', hasSi: true },
+  { id: 'liqiu', name: '立秋', species: '犀牛', remark: '', hasSi: true },
 ]
 
 /** 平铺文字水印（黑白双层，深浅底色均可见） */
@@ -36,146 +36,164 @@ function Tag({ children, tone = 'dark' }: { children: ReactNode; tone?: 'dark' |
 
 function Frame({ children }: { children: ReactNode }) {
   return (
-    <div className="relative flex h-72 items-center justify-center overflow-hidden rounded-2xl border border-line bg-white sm:h-96">
+    <div className="relative flex h-64 items-center justify-center overflow-hidden rounded-2xl border border-line bg-white sm:h-80">
       {children}
       <Watermark />
     </div>
   )
 }
 
-/** 单个角色展块：原形象 | 再设计 并排大图 + 设定板整行铺开 */
-function KakaBlock({ c }: { c: Character }) {
+interface Col {
+  tag: string
+  tone?: 'dark' | 'teal' | 'amber'
+  src: string | null
+  alt: string
+  cap: string
+}
+
+/** 三列展块：从左到右 = 原形象 → IP美术资产设计优化 → 四视图设定板 */
+function TripleBlock({
+  name,
+  meta,
+  cols,
+  foot,
+}: {
+  name: string
+  meta: ReactNode
+  cols: Col[]
+  foot?: ReactNode
+}) {
   return (
     <div className="mt-12 first:mt-6">
       <div className="flex flex-wrap items-baseline gap-2">
-        <h4 className="text-xl font-bold">{c.name}</h4>
-        <span className="text-sm text-ink/55">{c.species}</span>
-        <span className={`rounded-full px-2 py-0.5 text-[11px] ${groupMeta[c.group].chip}`}>
-          {groupMeta[c.group].label}
-        </span>
+        <h4 className="text-xl font-bold">{name}</h4>
+        {meta}
       </div>
-      <div className="mt-3 grid gap-4 md:grid-cols-2">
-        <figure>
-          <Frame>
-            <Tag>原形象</Tag>
-            <img
-              src={c.official}
-              alt={`${c.name} 原形象`}
-              className="max-h-full max-w-full object-contain"
-              loading="lazy"
-              decoding="async"
-              draggable={false}
-            />
-          </Frame>
-          <figcaption className="mt-2 text-xs text-ink/50">官方立绘 · 对比基准</figcaption>
-        </figure>
-        <figure>
-          <Frame>
-            <Tag tone={c.fullbody ? 'teal' : 'amber'}>{c.fullbody ? 'AI 再设计 · 全身立绘' : '全身立绘待补'}</Tag>
-            <img
-              src={c.fullbody ?? c.official}
-              alt={`${c.name} 再设计全身立绘`}
-              className="max-h-full max-w-full object-contain"
-              loading="lazy"
-              decoding="async"
-              draggable={false}
-            />
-          </Frame>
-          <figcaption className="mt-2 text-xs text-ink/50">{c.boardType ?? '设定板待补'}</figcaption>
-        </figure>
+      <div className="mt-3 grid gap-4 md:grid-cols-3">
+        {cols.map((col) => (
+          <figure key={col.tag}>
+            <Frame>
+              <Tag tone={col.tone}>{col.tag}</Tag>
+              {col.src ? (
+                <img
+                  src={col.src}
+                  alt={col.alt}
+                  className="max-h-full max-w-full object-contain"
+                  loading="lazy"
+                  decoding="async"
+                  draggable={false}
+                />
+              ) : (
+                <span className="text-sm text-ink/35">待补</span>
+              )}
+            </Frame>
+            <figcaption className="mt-2 text-xs text-ink/50">{col.cap}</figcaption>
+          </figure>
+        ))}
       </div>
-      {c.board && (
-        <figure className="relative mt-4 overflow-hidden rounded-2xl border border-line bg-card shadow-sm">
-          <Tag>{c.boardType}</Tag>
-          <img
-            src={c.board}
-            alt={`${c.name} ${c.boardType}`}
-            className="w-full"
-            loading="lazy"
-            decoding="async"
-            draggable={false}
-          />
-          <Watermark />
-        </figure>
-      )}
+      {foot}
     </div>
   )
 }
 
 export default function Overview() {
   return (
-    <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
       <span className="inline-block rounded-full bg-teal-soft px-3 py-1 text-xs font-medium text-teal">
         资产总览 · 两条 IP 轨
       </span>
       <h2 className="mt-4 text-2xl font-bold sm:text-3xl">剧目资产展陈总表</h2>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink/60">
-        两个剧目角色资产从上到下逐一大图展陈：原形象（官方基准）与 AI 再设计资产对照，
-        设定板整幅铺开，并标注当前完成度与后续规划。
+        两个剧目角色资产从上到下逐一大图展陈，从左到右依次为：
+        原形象（官方基准）→ IP美术资产设计优化 → 四视图设定板，并标注当前完成度与后续规划。
       </p>
 
       {/* 剧目一：卡卡虎大冒险 */}
-      <div className="mt-10 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-8">
+      <div
+        id="ov-kaka"
+        className="mt-10 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-8 scroll-mt-24"
+      >
         <h3 className="text-xl font-bold">《卡卡虎大冒险》· 14 角色</h3>
         <span className="inline-block rounded-full bg-teal-soft px-3 py-1 text-[11px] font-medium text-teal">
           已完成 · 资产齐配
         </span>
       </div>
       {characters.map((c) => (
-        <KakaBlock key={c.id} c={c} />
+        <TripleBlock
+          key={c.id}
+          name={c.name}
+          meta={
+            <>
+              <span className="text-sm text-ink/55">{c.species}</span>
+              <span className={`rounded-full px-2 py-0.5 text-[11px] ${groupMeta[c.group].chip}`}>
+                {groupMeta[c.group].label}
+              </span>
+            </>
+          }
+          cols={[
+            { tag: '原形象', src: c.official, alt: `${c.name} 原形象`, cap: '官方立绘 · 对比基准' },
+            {
+              tag: 'IP美术资产优化 · 全身立绘',
+              tone: 'teal',
+              src: c.fullbody ?? null,
+              alt: `${c.name} 优化全身立绘`,
+              cap: c.fullbody ?? '待补',
+            },
+            {
+              tag: c.boardType ?? '四视图设定板',
+              tone: 'amber',
+              src: c.board ?? null,
+              alt: `${c.name} ${c.boardType ?? '设定板'}`,
+              cap: '视图设定板 · 含背面视图',
+            },
+          ]}
+          foot={c.note ? <p className="mt-2 text-xs text-amber">{c.note}</p> : undefined}
+        />
       ))}
       <p className="mt-6 rounded-xl border border-line bg-paper px-4 py-3 text-xs text-ink/60">
-        规划：14/14 角色已完成「原形象 → 再设计 → 资产化」全流程；下一步为 14 大锤设定板高清重制
+        规划：14/14 角色已完成「原形象 → IP美术资产设计优化 → 资产化」全流程；下一步为 14 大锤设定板高清重制
         与风格矩阵扩展。
       </p>
 
       {/* 剧目二：妹猪和朋友仔 */}
-      <div className="mt-16 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-8">
+      <div
+        id="ov-meizhu"
+        className="mt-16 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-8 scroll-mt-24"
+      >
         <h3 className="text-xl font-bold">《妹猪和朋友仔》· 9 角色</h3>
         <span className="inline-block rounded-full bg-amber-soft px-3 py-1 text-[11px] font-medium text-amber">
           制作中 · 初版完成
         </span>
       </div>
       {meizhuRoster.map((m) => (
-        <div key={m.id} className="mt-12 first:mt-6">
-          <div className="flex flex-wrap items-baseline gap-2">
-            <h4 className="text-xl font-bold">{m.name}</h4>
-            <span className="text-sm text-ink/55">{m.species}</span>
-          </div>
-          <div className="mt-3 grid gap-4 md:grid-cols-2">
-            <figure>
-              <Frame>
-                <Tag>原片形象</Tag>
-                <img
-                  src={`assets/meizhu/roster/${m.id}_before.webp`}
-                  alt={`${m.name} 原片形象`}
-                  className="max-h-full max-w-full object-contain"
-                  loading="lazy"
-                  decoding="async"
-                  draggable={false}
-                />
-              </Frame>
-              <figcaption className="mt-2 text-xs text-ink/50">官方 AI 短片原片 · 对比基准</figcaption>
-            </figure>
-            <figure>
-              <Frame>
-                <Tag tone="teal">AI 再设计 · 毛发化</Tag>
-                <img
-                  src={`assets/meizhu/roster/${m.id}_after.webp`}
-                  alt={`${m.name} 毛发化再设计`}
-                  className="max-h-full max-w-full object-contain"
-                  loading="lazy"
-                  decoding="async"
-                  draggable={false}
-                />
-              </Frame>
-              <figcaption className="mt-2 text-xs text-ink/50">「动物城」倾向毛发化再设计</figcaption>
-            </figure>
-          </div>
-          {m.remark && (
-            <p className="mt-2 text-xs text-amber">{m.remark}</p>
-          )}
-        </div>
+        <TripleBlock
+          key={m.id}
+          name={m.name}
+          meta={<span className="text-sm text-ink/55">{m.species}</span>}
+          cols={[
+            {
+              tag: '原形象 · 全身立绘',
+              src: `assets/meizhu4/${m.id}_official.webp`,
+              alt: `${m.name} 原片全身立绘`,
+              cap: '官方 AI 短片原片 · 对比基准',
+            },
+            {
+              tag: 'IP美术资产优化 · 三视图',
+              tone: 'teal',
+              src: `assets/meizhu4/${m.id}_san.webp`,
+              alt: `${m.name} 毛发化三视图`,
+              cap: '「动物城」倾向毛发化',
+            },
+            {
+              tag: '四视图设定板',
+              tone: 'amber',
+              src: m.hasSi ? `assets/meizhu4/${m.id}_si.webp` : null,
+              alt: `${m.name} 四视图设定板`,
+              cap: m.hasSi ? '四视图设定板' : '四视图待补',
+            },
+          ]}
+          foot={m.remark ? <p className="mt-2 text-xs text-amber">{m.remark}</p> : undefined}
+        />
       ))}
       <p className="mt-6 rounded-xl border border-line bg-paper px-4 py-3 text-xs text-ink/60">
         规划：真演绎版造型、背面视图与一致性攻关推进中，完成后在主页画廊正式上线。

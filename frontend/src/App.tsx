@@ -6,8 +6,24 @@ import Gallery from './components/Gallery'
 import Overview from './components/Overview'
 import MeizhuTeaser from './components/MeizhuTeaser'
 import Contact from './components/Contact'
+import SideNav from './components/SideNav'
+import type { SideNavItem } from './components/SideNav'
 
 type Route = 'home' | 'overview'
+
+const homeNav: SideNavItem[] = [
+  { href: '#top', label: '首页' },
+  { href: '#process', label: '优化流程' },
+  { href: '#gallery', label: '角色画廊' },
+  { href: '#meizhu', label: '妹猪系列' },
+  { href: '#contact', label: '联系' },
+]
+
+const overviewNav: SideNavItem[] = [
+  { href: '#ov-kaka', label: '卡卡虎大冒险' },
+  { href: '#ov-meizhu', label: '妹猪和朋友仔' },
+  { href: '#contact', label: '联系' },
+]
 
 function readRoute(): Route {
   return window.location.hash.startsWith('#/overview') ? 'overview' : 'home'
@@ -47,6 +63,7 @@ export default function App() {
     // 图片版权保护：全站禁用右键菜单（配合 CSS 的禁选中/禁拖拽/禁长按）
     <div className="min-h-screen" onContextMenu={(e) => e.preventDefault()}>
       <Nav />
+      <SideNav items={route === 'overview' ? overviewNav : homeNav} />
       {route === 'overview' ? (
         <main>
           <Overview />

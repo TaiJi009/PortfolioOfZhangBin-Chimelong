@@ -9,7 +9,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 IP="/Users/benson/Github/Portfolio/Portfolio-ZhangBin-Text/03-投递战役/长隆-AI美术师资产设计/IP资料/02_作品集对象_长隆IP"
-SRC_AIGC="$IP/03_AIGC生成物/02_卡卡虎角色三视图"
+SRC_AIGC="$IP/03_AIGC生成物/02_卡卡虎角色四视图"
 SRC_OFFICIAL="$IP/01_源素材/02_卡卡虎大冒险_卡卡琦琦波比"
 SRC_MEIZHU="$IP/02_角色素材/01_妹猪和朋友仔/10_群像合影"
 OUT="$ROOT/frontend/public/assets"
@@ -73,7 +73,7 @@ for row in "${MAP[@]}"; do
   # 以全身立绘画布为基准：①白底压平（透明图直接 pad/scale 会产生黑块）②等比放大到
   # 覆盖画布后中央裁切——两层比例一致且两侧角色大小协调（官方源 550px 放大后仅用于网页展示）
   # 文件名动态匹配（部分角色为 1_全身立绘_无护目镜.png 等变体名）
-  FB="$(ls "$SRC_AIGC/$dir"/1_全身立绘*.png 2>/dev/null | head -1)"
+  FB="$(ls "$SRC_AIGC/$dir"/1_全身立绘*.png 2>/dev/null | head -1 || true)"
   read -r OW OH <<< "$(sips -g pixelWidth -g pixelHeight "$src" \
     | awk '/pixelWidth/{w=$2}/pixelHeight/{h=$2}END{print w, h}')"
   # ① 压平透明为白底
@@ -138,10 +138,10 @@ done
 
 echo "== 妹猪 → meizhu/ =="
 convert "$SRC_MEIZHU/SC07_01首帧_13.12s_群像.png" "$OUT/meizhu/group.webp"
-convert "$IP/03_AIGC生成物/01_妹猪角色三视图/01_妹猪_熊猫/3_毛发化再设计（codex）.png" "$OUT/meizhu/hero.webp"
+convert "$IP/03_AIGC生成物/01_妹猪角色四视图/01_妹猪_熊猫/3_毛发化再设计（codex）.png" "$OUT/meizhu/hero.webp"
 
-echo "== 妹猪角色对比缩略 → meizhu/roster/（总览表用，高 ≤420px）=="
-SRC_ROSTER="$IP/03_AIGC生成物/01_妹猪角色三视图"
+echo "== 妹猪角色四视图资产 → meizhu4/ =="
+SRC_M4="$IP/03_AIGC生成物/01_妹猪角色四视图"
 ROSTER=(
   "meizhu|01_妹猪_熊猫"
   "xiaoyezi|02_小叶子_考拉"
@@ -153,18 +153,39 @@ ROSTER=(
   "nazong|08_纳总_长鼻"
   "liqiu|09_立秋_犀牛"
 )
+
+echo "-- 四视图资产 → meizhu4/（总览页展陈用）--"
 for row in "${ROSTER[@]}"; do
   IFS='|' read -r id dir <<< "$row"
-  for pair in "1_原片形象.jpeg:before" "2_毛发化再设计.jpeg:after"; do
-    IFS=':' read -r src slot <<< "$pair"
-    f="$SRC_ROSTER/$dir/$src"
-    [ -f "$f" ] || { echo "✗ 缺源文件: $f"; exit 1; }
-    mkdir -p "$OUT/meizhu/roster"
-    cwebp -quiet -q 82 -resize 0 420 "$f" -o "$OUT/meizhu/roster/${id}_${slot}.webp"
-    printf "✓ meizhu/roster/%s_%s.webp → %s\n" "$id" "$slot" "$(du -h "$OUT/meizhu/roster/${id}_${slot}.webp" | cut -f1)"
-  done
+  mkdir -p "$OUT/meizhu4"
+  # 原片全身立绘（竖幅，高≤1400）
+  M4_OFFICIAL="$SRC_M4/$dir/1_原片-全身图.png"
+  if [ -f "$M4_OFFICIAL" ]; then
+    cwebp -quiet -q 85 -resize 0 1400 "$M4_OFFICIAL" -o "$OUT/meizhu4/${id}_official.webp"
+    printf "✓ meizhu4/%s_official.webp\n" "$id"
+  else
+    echo "  (缺 1_原片-全身图: $dir)"
+  fi
+  # 毛发化三视图（2730x1536 宽幅 → 宽 1600）
+  M4_SAN="$SRC_M4/$dir/2_毛发化再设计.jpeg"
+  if [ -f "$M4_SAN" ]; then
+    cwebp -quiet -q 82 -resize 1600 0 "$M4_SAN" -o "$OUT/meizhu4/${id}_san.webp"
+    printf "✓ meizhu4/%s_san.webp\n" "$id"
+  else
+    echo "  (缺 2_毛发化再设计: $dir)"
+  fi
+  # 毛发化四视图板（1774x887 native）
+  M4_SI="$SRC_M4/$dir/3_毛发化再设计.png"
+  if [ -f "$M4_SI" ]; then
+    cwebp -quiet -q 85 "$M4_SI" -o "$OUT/meizhu4/${id}_si.webp"
+    printf "✓ meizhu4/%s_si.webp\n" "$id"
+  elif [ -f "$SRC_M4/$dir/3_毛发化再设计（codex）.png" ]; then
+    cwebp -quiet -q 85 "$SRC_M4/$dir/3_毛发化再设计（codex）.png" -o "$OUT/meizhu4/${id}_si.webp"
+    printf "✓ meizhu4/%s_si.webp (codex 版)\n" "$id"
+  else
+    echo "  (缺四视图板: $dir)"
+  fi
 done
-
 echo "== 画廊展示 → showcase/ =="
 GROUP_SRC="$IP/02_角色素材/02_卡卡虎大冒险/00_卡卡虎大冒险_形象图_凤凰网新闻.png"
 if [ -f "$GROUP_SRC" ]; then

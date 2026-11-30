@@ -1,5 +1,5 @@
 const stats = [
-  { n: '14', label: '角色重设计' },
+  { n: '14', label: '角色资产优化' },
   { n: '28', label: '张 AIGC 资产' },
   { n: '2', label: '条 IP 轨' },
   { n: '4', label: '视角设定板' },
@@ -16,11 +16,11 @@ export default function Hero() {
           <h1 className="mt-5 text-4xl leading-tight font-bold sm:text-5xl">
             长隆 IP 角色
             <br />
-            <span className="text-teal">原形象 → AI 再设计</span> → 资产落地
+            <span className="text-teal">原形象 → IP美术资产设计优化</span> → 资产落地
           </h1>
           <p className="mt-5 max-w-xl leading-relaxed text-ink/70">
             以「卡卡虎大冒险」「妹猪和朋友仔」两轨官方 IP 为对象：从原形象研究出发，
-            读懂比例、剪影与性格符号，再经 AI 管线完成演绎再设计，
+            读懂比例、剪影与性格符号，再经 AI 管线完成演绎优化，
             输出全身立绘与三视图 / 四视图设定板，覆盖 14 个角色。
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
@@ -34,7 +34,7 @@ export default function Hero() {
               href="#process"
               className="rounded-full border border-line bg-card px-5 py-2.5 text-sm font-medium transition hover:border-teal hover:text-teal"
             >
-              了解重设计流程
+              了解IP美术资产优化流程
             </a>
           </div>
           <dl className="mt-10 grid max-w-md grid-cols-4 gap-4">
@@ -47,18 +47,16 @@ export default function Hero() {
           </dl>
         </div>
 
-        <figure className="relative flex h-full flex-col">
-          <div className="flex-1 overflow-hidden rounded-2xl border border-line shadow-lg">
-            <img
-              src="assets/meizhu/hero.webp"
-              alt="妹猪 · 毛发化再设计（codex 版）三视图"
-              className="h-full w-full object-cover"
-              decoding="async"
-              draggable={false}
-            />
-          </div>
+        <figure className="relative flex h-full flex-col justify-center">
+          <img
+            src="assets/meizhu/hero.webp"
+            alt="妹猪 · 毛发化资产优化（codex 版）三视图"
+            className="w-full"
+            decoding="async"
+            draggable={false}
+          />
           <figcaption className="mt-3 shrink-0 text-center text-xs text-ink/55">
-            主视觉 · 妹猪（熊猫）毛发化再设计 · 三视图（《妹猪和朋友仔》第二 IP 轨）
+            主视觉 · 妹猪（熊猫）毛发化资产优化 · 三视图（《妹猪和朋友仔》第二 IP 轨）
           </figcaption>
         </figure>
       </div>

@@ -12,7 +12,7 @@ export interface Character {
   group: Group
   /** 官方原形象（对比基准） */
   official: string
-  /** AI 再设计 · 全身立绘（缺失表示待补生成） */
+  /** IP美术资产设计优化 · 全身立绘（缺失表示待补生成） */
   fullbody?: string
   /** 视图设定板（三视图/四视图/转面图等） */
   board?: string

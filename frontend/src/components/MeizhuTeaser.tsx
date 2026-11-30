@@ -6,10 +6,10 @@ export default function MeizhuTeaser() {
           <span className="inline-block rounded-full bg-amber-soft px-3 py-1 text-xs font-medium text-amber">
             第二 IP 轨 · 制作中
           </span>
-          <h2 className="mt-4 text-2xl font-bold sm:text-3xl">妹猪和朋友仔 · 毛发化再设计</h2>
+          <h2 className="mt-4 text-2xl font-bold sm:text-3xl">妹猪和朋友仔 · 毛发化资产优化</h2>
           <p className="mt-4 leading-relaxed text-ink/70">
-            基于官方 AI 短片《妹猪和朋友仔》的 9 个角色，进行毛发质感与「动物城」倾向的再设计探索：
-            原片形象与毛发化再设计两版三视图已完成初版（18 张），
+            基于官方 AI 短片《妹猪和朋友仔》的 9 个角色，进行毛发质感与「动物城」倾向的优化探索：
+            原片形象与毛发化资产优化两版三视图已完成初版（18 张），
             真演绎版造型、背面视图与一致性攻关正在推进，完成后在本页上线。
           </p>
           <ul className="mt-5 space-y-1.5 text-sm text-ink/60">
@@ -29,7 +29,7 @@ export default function MeizhuTeaser() {
             />
           </div>
           <figcaption className="mt-3 text-center text-xs text-ink/55">
-            官方 AI 短片《妹猪和朋友仔》群像帧 · 演绎再设计制作中
+            官方 AI 短片《妹猪和朋友仔》群像帧 · 演绎优化制作中
           </figcaption>
         </figure>
       </div>

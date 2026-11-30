@@ -2,11 +2,11 @@ const steps = [
   {
     n: '01',
     title: '源形象研究',
-    body: '拆解官方立绘与剧照：比例、剪影、配色、性格符号——明确「不能丢的辨识度」与「可以再设计的空间」。',
+    body: '拆解官方立绘与剧照：比例、剪影、配色、性格符号——明确「不能丢的辨识度」与「可以资产优化的空间」。',
   },
   {
     n: '02',
-    title: '演绎再设计',
+    title: '演绎优化',
     body: 'Q 版比例重构 + 记忆点植入（配饰 / 花色 / 道具叙事），与官方形象拉开可辨识差异，避免沦为质感重绘。',
   },
   {
@@ -25,7 +25,7 @@ export default function Process() {
   return (
     <section id="process" className="scroll-mt-20 border-y border-line bg-card/60 py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <h2 className="text-2xl font-bold sm:text-3xl">再设计流程</h2>
+        <h2 className="text-2xl font-bold sm:text-3xl">资产优化流程</h2>
         <p className="mt-2 text-sm text-ink/60">原形象 → 演绎 → 生成 → 资产，每一步都可回溯。</p>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s) => (

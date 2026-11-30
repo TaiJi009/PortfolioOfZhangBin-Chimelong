@@ -6,26 +6,26 @@ interface Props {
   alt: string
   beforeLabel?: string
   afterLabel?: string
-  /** 全局联动值：非 null 时滑块统一切到该位置（0=原形象，100=再设计） */
+  /** 全局联动值：非 null 时滑块统一切到该位置（0=原形象，100=资产优化） */
   forced?: number | null
 }
 
 const DRAG_THRESHOLD = 5 // px：位移超过此值算拖动，否则算点击
 
 /**
- * 原形象 ↔ 再设计 对比滑块。
+ * 原形象 ↔ 资产优化 对比滑块。
  * - 两层图像渲染在同一个「按 after 宽高比计算的内框」里，几何完全同步，
- *   上层（原形象）可完整盖住底层（再设计），不再错位露出。
+ *   上层（原形象）可完整盖住底层（资产优化），不再错位露出。
  * - 交互：拖动 = 调节分割线（松手不会触发外层卡片的点击）；
  *   纯点击 = 不动分割线，click 正常冒泡给外层卡片打开详情。
- * - forced：受全局「原形象/再设计」按钮控制，一键统一切换所有滑块。
+ * - forced：受全局「原形象/资产优化」按钮控制，一键统一切换所有滑块。
  */
 export default function CompareSlider({
   before,
   after,
   alt,
   beforeLabel = '原形象',
-  afterLabel = '再设计',
+  afterLabel = '资产优化',
   forced = null,
 }: Props) {
   const [v, setV] = useState(50)

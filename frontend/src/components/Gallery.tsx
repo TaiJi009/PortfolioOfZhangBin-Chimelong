@@ -30,7 +30,7 @@ export default function Gallery() {
   const [viewMode, setViewMode] = useState<ViewMode>('free')
   const [active, setActive] = useState<Character | null>(null)
   const shown = characters.filter((c) => matches(c, filter))
-  // 全局对比联动：一键切换（before 层=原形象，v=100 时原形象完整显示；v=0 时显示再设计）
+  // 全局对比联动：一键切换（before 层=原形象，v=100 时原形象完整显示；v=0 时显示资产优化）
   const forced = viewMode === 'before' ? 100 : viewMode === 'after' ? 0 : null
   const toggleView = (m: Exclude<ViewMode, 'free'>) =>
     setViewMode((cur) => (cur === m ? 'free' : m))
@@ -44,7 +44,7 @@ export default function Gallery() {
               主 IP 轨 · 已上线
             </span>
             <h2 className="mt-4 text-2xl font-bold sm:text-3xl">
-              《卡卡虎大冒险》· 角色资产再设计
+              《卡卡虎大冒险》· 角色IP美术资产优化
             </h2>
             <p className="mt-2 text-sm text-ink/55">
               角色资产画廊 · 14 角色全覆盖 · 左右拖动对比，点击查看设定板大图
@@ -52,7 +52,7 @@ export default function Gallery() {
             <p className="mt-4 text-sm leading-relaxed text-ink/70">
               长隆原创动画《卡卡虎大冒险》剧目角色：卡卡、琦琦、波比三位陆地主角，
               与鲸鲨王、华仔、白露娃、土豆先生等 11 位海洋王国角色。
-              以官方立绘为原形象基准，逐角色完成「原形象 → AI 演绎再设计 →
+              以官方立绘为原形象基准，逐角色完成「原形象 → IP美术资产设计优化 →
               全身立绘 + 视图设定板」的资产落地。
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
@@ -93,7 +93,7 @@ export default function Gallery() {
                       : 'border-line bg-card text-ink/70 hover:border-teal hover:text-teal'
                   }`}
                 >
-                  再设计
+                  资产优化
                 </button>
               </div>
             </div>
@@ -224,7 +224,7 @@ function Lightbox({
           </button>
         </div>
 
-        {/* 左右布局：左边原形象↔再设计对比，右边设定板 */}
+        {/* 左右布局：左边原形象↔资产优化对比，右边设定板 */}
         <div className="grid gap-6 p-5 lg:grid-cols-2">
           <div>
             {c.fullbody ? (
@@ -244,7 +244,7 @@ function Lightbox({
               </div>
             )}
             <p className="mt-2 text-xs text-ink/50">
-              {c.fullbody ? '左侧拖动对比：原形象 ↔ 再设计' : '原形象（全身立绘制作中）'}
+              {c.fullbody ? '左侧拖动对比：原形象 ↔ 资产优化' : '原形象（全身立绘制作中）'}
             </p>
           </div>
 
@@ -280,7 +280,7 @@ function Lightbox({
             </p>
           )}
           <p className="text-xs leading-relaxed text-ink/45">
-            官方形象版权归长隆集团所有；本页再设计为个人求职投递用途的学习研究展示。
+            官方形象版权归长隆集团所有；本页资产优化为个人求职投递用途的学习研究展示。
           </p>
         </div>
       </div>

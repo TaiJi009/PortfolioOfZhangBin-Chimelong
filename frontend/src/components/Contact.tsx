@@ -46,7 +46,7 @@ export default function Contact() {
         <p className="mx-auto max-w-6xl px-4 text-center text-xs leading-relaxed text-ink/45 sm:px-6">
           © 2026 张滨 · 本作品集仅用于求职投递
           <br />
-          长隆、卡卡虎大冒险、妹猪和朋友仔及相关角色形象版权归长隆集团所有，再设计为学习研究用途
+          长隆、卡卡虎大冒险、妹猪和朋友仔及相关角色形象版权归长隆集团所有，资产优化为学习研究用途
         </p>
       </footer>
     </section>
