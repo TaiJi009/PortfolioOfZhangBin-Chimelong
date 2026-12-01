@@ -94,21 +94,22 @@ export default function Resume() {
     <div className="resume-sheet-root min-h-screen bg-paper">
       <style>{resumeCss}</style>
       <div className="mx-auto max-w-7xl px-4 pt-24 pb-16 sm:px-6">
-        {/* 页头：标题区 + 导出按钮 */}
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <span className="inline-block rounded-full bg-teal-soft px-3 py-1 text-xs font-medium text-teal">
-              附录 · 求职材料
-            </span>
-            <h2 className="mt-4 text-2xl font-bold sm:text-3xl">个人简历</h2>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink/60">
+        {/* 单列纵向布局：页头 / 画板 / 页脚与画板同宽，纵向一条中轴 */}
+        <div className="mx-auto w-[595px] max-w-full">
+          <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
+            <div className="min-w-0">
+              <span className="inline-block rounded-full bg-teal-soft px-3 py-1 text-xs font-medium text-teal">
+                附录 · 求职材料
+              </span>
+              <h2 className="mt-3 text-2xl font-bold sm:text-3xl">个人简历</h2>
+              <p className="mt-2 text-sm leading-relaxed text-ink/60">
               长隆 AI 美术师（资产设计）岗位投递简历：教育背景、个人特点、全栈工具流、
               工作经历与竞赛经历一览。正文左对齐排版，DOI 与院校链接均可点击跳转，支持一键导出 PDF。
             </p>
           </div>
           <button
             onClick={() => window.print()}
-            className="no-print flex items-center gap-2 rounded-full border border-line bg-card px-5 py-2.5 text-sm font-medium text-ink/70 transition hover:border-teal hover:text-teal"
+            className="no-print flex shrink-0 items-center gap-2 self-start rounded-full border border-line bg-card px-5 py-2.5 text-sm font-medium text-ink/70 transition hover:border-teal hover:text-teal"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <polyline points="6 9 6 2 18 2 18 9" />
@@ -119,9 +120,8 @@ export default function Resume() {
           </button>
         </div>
 
-        {/* 画板：595px 精确还原，窄屏横向滚动 */}
-        <div className="mt-8 overflow-x-auto pb-2">
-          <div className="mx-auto w-fit">
+          {/* 画板：595px 精确还原，窄屏横向滚动 */}
+          <div className="mt-6 overflow-x-auto pb-2">
             <div className="sheet">
         {/* ===== 顶部个人信息（组合） ===== */}
         <header className="top">
@@ -244,11 +244,11 @@ export default function Resume() {
           </section>
         </main>
           </div>
-          </div>
         </div>
         <p className="mt-6 text-center text-xs text-ink/45">
           简历内容版权归张滨所有 · 本页用于长隆 AI 美术师（资产设计）岗位求职投递
         </p>
+        </div>
       </div>
     </div>
   )
