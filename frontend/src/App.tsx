@@ -5,11 +5,12 @@ import Process from './components/Process'
 import Gallery from './components/Gallery'
 import Overview from './components/Overview'
 import MeizhuTeaser from './components/MeizhuTeaser'
+import Resume from './components/Resume'
 import Contact from './components/Contact'
 import SideNav from './components/SideNav'
 import type { SideNavItem } from './components/SideNav'
 
-type Route = 'home' | 'overview'
+type Route = 'home' | 'overview' | 'resume'
 
 const homeNav: SideNavItem[] = [
   { href: '#top', label: '首页' },
@@ -26,7 +27,10 @@ const overviewNav: SideNavItem[] = [
 ]
 
 function readRoute(): Route {
-  return window.location.hash.startsWith('#/overview') ? 'overview' : 'home'
+  const h = window.location.hash
+  if (h.startsWith('#/resume')) return 'resume'
+  if (h.startsWith('#/overview')) return 'overview'
+  return 'home'
 }
 
 /** 极简 hash 路由：#/overview 为独立页面；#锚点 回主页并滚动 */
@@ -79,8 +83,12 @@ export default function App() {
     // 图片版权保护：全站禁用右键菜单（配合 CSS 的禁选中/禁拖拽/禁长按）
     <div className="min-h-screen" onContextMenu={(e) => e.preventDefault()}>
       <Nav />
-      <SideNav items={route === 'overview' ? overviewNav : homeNav} />
-      {route === 'overview' ? (
+      {route !== 'resume' && <SideNav items={route === 'overview' ? overviewNav : homeNav} />}
+      {route === 'resume' ? (
+        <main>
+          <Resume />
+        </main>
+      ) : route === 'overview' ? (
         <main className="lg:px-36 2xl:px-40">
           <Overview />
           <Contact />
