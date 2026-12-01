@@ -8,7 +8,7 @@ const resumeCss = `
   --font:"Inter","SF Pro Text",-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;--w:595px}
 .resume-sheet-root *{margin:0;padding:0;box-sizing:border-box}
 .resume-sheet-root{background:#e9e9ec;font-family:var(--font);-webkit-font-smoothing:antialiased}
-.sheet{position:relative;width:var(--w);min-height:1495px;margin:24px auto;background:#fff;
+.sheet{position:relative;width:var(--w);min-height:1495px;margin:0 auto;background:#fff;
   box-shadow:0 2px 24px rgba(0,0,0,.14);overflow:hidden;color:var(--ink)}
 @media print{
   body{background:#fff}
@@ -89,23 +89,39 @@ function EntryHead({ c1, c2, t }: { c1: string; c2: string; t: string }) {
 
 export default function Resume() {
   return (
-    // 固定导航下方居中展示画板；窄屏横向滚动（画板为精确像素还原，不缩放）
-    <div className="resume-sheet-root min-h-screen overflow-x-auto pb-16 pt-20">
+    // 三段式页面：页头（标题+导出）→ 居中画板 → 页脚注记，整体沿用站点设计语言
+    <div className="resume-sheet-root min-h-screen bg-paper">
       <style>{resumeCss}</style>
-      <div className="relative mx-auto w-fit">
-        {/* 导出按钮：画板右侧上方（窄屏隐藏，画板本身已占满横向空间） */}
-        <button
-          onClick={() => window.print()}
-          className="no-print absolute left-full top-1 ml-5 hidden w-16 flex-col items-center gap-1.5 rounded-xl border border-line bg-card px-2 py-3.5 text-ink/70 shadow-sm transition hover:border-teal hover:text-teal sm:flex"
-        >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <polyline points="6 9 6 2 18 2 18 9" />
-            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
-            <rect x="6" y="14" width="12" height="8" rx="1" />
-          </svg>
-          <span className="text-[11px] leading-none">导出 PDF</span>
-        </button>
-        <div className="sheet">
+      <div className="mx-auto max-w-7xl px-4 pt-24 pb-16 sm:px-6">
+        {/* 页头：标题区 + 导出按钮 */}
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span className="inline-block rounded-full bg-teal-soft px-3 py-1 text-xs font-medium text-teal">
+              附录 · 求职材料
+            </span>
+            <h2 className="mt-4 text-2xl font-bold sm:text-3xl">个人简历</h2>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink/60">
+              长隆 AI 美术师（资产设计）岗位投递简历：教育背景、个人特点、全栈工具流、
+              工作经历与竞赛经历一览。正文左对齐排版，DOI 与院校链接均可点击跳转，支持一键导出 PDF。
+            </p>
+          </div>
+          <button
+            onClick={() => window.print()}
+            className="no-print flex items-center gap-2 rounded-full border border-line bg-card px-5 py-2.5 text-sm font-medium text-ink/70 transition hover:border-teal hover:text-teal"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9" />
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+              <rect x="6" y="14" width="12" height="8" rx="1" />
+            </svg>
+            导出 PDF
+          </button>
+        </div>
+
+        {/* 画板：595px 精确还原，窄屏横向滚动 */}
+        <div className="mt-8 overflow-x-auto pb-2">
+          <div className="mx-auto w-fit">
+            <div className="sheet">
         {/* ===== 顶部个人信息（组合） ===== */}
         <header className="top">
           <img className="photo" src="assets/resume/photo.png" alt="证件照" />
@@ -226,7 +242,12 @@ export default function Resume() {
             </div>
           </section>
         </main>
+          </div>
+          </div>
         </div>
+        <p className="mt-6 text-center text-xs text-ink/45">
+          简历内容版权归张滨所有 · 本页用于长隆 AI 美术师（资产设计）岗位求职投递
+        </p>
       </div>
     </div>
   )
