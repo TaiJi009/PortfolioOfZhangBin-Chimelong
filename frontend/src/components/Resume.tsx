@@ -6,8 +6,9 @@
 const resumeCss = `
 .resume-sheet-root{--crimson:#971943;--pink:#F6E4EA;--ink:#3E3E3E;--sub:#626262;
   --font:"Inter","SF Pro Text",-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;--w:595px}
-.resume-sheet-root *{margin:0;padding:0;box-sizing:border-box}
-.resume-sheet-root{background:#e9e9ec;font-family:var(--font);-webkit-font-smoothing:antialiased}
+/* 注意：此处不加 *{margin:0...} 通用重置——注入样式无层级会压过所有 Tailwind 工具类；
+   Tailwind Preflight 已提供同等重置 */
+.resume-sheet-root{font-family:var(--font);-webkit-font-smoothing:antialiased}
 .sheet{position:relative;width:var(--w);min-height:1495px;margin:0 auto;background:#fff;
   box-shadow:0 2px 24px rgba(0,0,0,.14);overflow:hidden;color:var(--ink)}
 @media print{
