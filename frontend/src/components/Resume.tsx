@@ -100,7 +100,7 @@ export default function Resume() {
           {/* 导出按钮：标题行右上角（红框位） */}
           <button
             onClick={() => window.print()}
-            className="no-print absolute right-0 top-0 flex items-center gap-2 rounded-full border border-line bg-card px-5 py-2.5 text-sm font-medium text-ink/70 shadow-sm transition hover:border-teal hover:text-teal"
+            className="no-print absolute right-0 top-8 flex items-center gap-2 rounded-full border border-line bg-card px-5 py-2.5 text-sm font-medium text-ink/70 shadow-sm transition hover:border-teal hover:text-teal"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <polyline points="6 9 6 2 18 2 18 9" />
