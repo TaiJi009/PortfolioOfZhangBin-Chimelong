@@ -49,7 +49,7 @@ const resumeCss = `
 .b:first-child{margin-top:0}
 .b .dot{flex:0 0 5px;width:5px;height:5px;border-radius:50%;background:var(--crimson);margin-top:5.6px;margin-right:5px}
 .b p{flex:1;color:var(--ink)}
-.b p a.doi{color:var(--crimson);text-decoration:underline;text-underline-offset:2px;font-weight:600;overflow-wrap:anywhere}
+.b p a.doi{color:var(--crimson);text-decoration:underline;text-underline-offset:2px;font-weight:600;white-space:nowrap}
 .b.sub p{color:var(--sub)}
 
 /* 双栏（个人特点） */
@@ -92,13 +92,20 @@ export default function Resume() {
     // 固定导航下方居中展示画板；窄屏横向滚动（画板为精确像素还原，不缩放）
     <div className="resume-sheet-root min-h-screen overflow-x-auto pb-16 pt-20">
       <style>{resumeCss}</style>
-      <button
-        onClick={() => window.print()}
-        className="no-print fixed right-6 top-20 z-40 rounded-full bg-ink px-4 py-2 text-xs text-paper shadow-md transition hover:bg-teal"
-      >
-        🖨️ 打印 / 导出 PDF
-      </button>
-      <div className="sheet">
+      <div className="relative mx-auto w-fit">
+        {/* 导出按钮：画板右侧上方（窄屏隐藏，画板本身已占满横向空间） */}
+        <button
+          onClick={() => window.print()}
+          className="no-print absolute left-full top-1 ml-5 hidden w-16 flex-col items-center gap-1.5 rounded-xl border border-line bg-card px-2 py-3.5 text-ink/70 shadow-sm transition hover:border-teal hover:text-teal sm:flex"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" rx="1" />
+          </svg>
+          <span className="text-[11px] leading-none">导出 PDF</span>
+        </button>
+        <div className="sheet">
         {/* ===== 顶部个人信息（组合） ===== */}
         <header className="top">
           <img className="photo" src="assets/resume/photo.png" alt="证件照" />
@@ -219,6 +226,7 @@ export default function Resume() {
             </div>
           </section>
         </main>
+        </div>
       </div>
     </div>
   )
